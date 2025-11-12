@@ -1,0 +1,166 @@
+# PYTHON / FASTAPI
+# Byte-compiled / optimized / DLL files
+# Ignore Angular cache and build artifacts
+Frontend Masters/.angular/
+Frontend Masters/dist/
+Frontend Masters/tmp/
+Frontend Masters/node_modules/
+Frontend Masters/.angular/cache/20.3.2/elm/vite/deps/
+Frontend Masters/.angular/cache/20.3.2/elm/vite/deps_ssr/
+
+# Ignore environment and log files
+*.log
+*.env
+
+# Ignore VS Code and system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+
+
+ .angular/
+__pycache__/
+**/__pycache__/
+
+# === PYTHON CACHE ===
+__pycache__/
+*.py[cod]
+*.pyo
+
+# === FASTAPI ENV ===
+*.env
+*.log
+
+# === NODE / ANGULAR ===
+# Angular build & cache folders
+.angular/
+.angular/cache/
+.angular/cache/**
+
+# Node modules
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment and config files
+.env
+*.env
+
+
+# === IDE / OS FILES ===
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Unit test / coverage reports
+.coverage
+.tox/
+.nox/
+coverage/
+*.lcov
+htmlcov/
+
+# Django / Flask / FastAPI stuff
+instance/
+db.sqlite3
+*.db
+
+# dotenv environment files
+.env
+.env.*
+!.env.example
+
+# SQLAlchemy and Alembic migrations
+migrations/
+alembic/
+
+# NODE / ANGULAR FRONTEND
+.angular/cache/
+.angular/cache/vite/
+deps/
+deps_ssr/
+vite/
+# Dependency directories
+node_modules/
+jspm_packages/
+bower_components/
+web_modules/
+dist/
+build/
+public/build/
+.temp/
+.cache/
+.parcel-cache/
+.nyc_output/
+.grunt/
+.fusebox/
+.serverless/
+.webpack/
+.next/
+.nuxt/
+.vuepress/dist/
+.svelte-kit/
+.docusaurus/
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Snowpack
+snowpack/
+web_modules/
+
+# TypeScript
+*.tsbuildinfo
+
+
+# Yarn v3 PnP
+.pnp.cjs
+.pnp.loader.mjs
+
+# Output of 'npm pack'
+*.tgz
+
+# IDE & EDITOR FILES
+.vscode/
+.idea/
+*.swp
+.vscode-test/
+*.code-workspace
+
+# OS SYSTEM FILES
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+Desktop.ini
+
+# OTHER OPTIONAL IGNORE
+# Python profiling
+.prof
+
+# Logs or dumps
+*.bak
+*.dump
+*.sql
+
+# Local temporary folders
+tmp/
+temp/
+__temp__/
+
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Node modules
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment files
+.env

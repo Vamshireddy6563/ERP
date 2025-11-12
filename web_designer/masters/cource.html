@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Master - ERP School Project</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-5">
+    <div class="row">
+        <!-- Form Section -->
+        <div class="col-md-6">
+            <div class="form-section">
+                <h2>Cource Master</h2>
+            <form>
+                <div class="mb-3">
+                    <label for="id" class="form-label">ID</label>
+                    <input type="text" class="form-control" id="id" placeholder="Enter ID">
+                </div>
+                <div class="mb-3">
+                    <label for="main_course_id" class="form-label">Main Course ID</label>
+                    <input type="text" class="form-control" id="main_course_id" placeholder="Enter Main Course ID">
+                </div>
+                <div class="mb-3">
+                    <label for="course_name" class="form-label">Course Name</label>
+                    <input type="text" class="form-control" id="course_name" placeholder="Enter Course Name">
+                </div>
+                <div class="mb-3">
+                    <label for="course_order" class="form-label">Course Order</label>
+                    <input type="number" class="form-control" id="course_order" placeholder="Enter Course Order">
+                </div>
+                <div class="mb-3">
+                    <label for="inst_id" class="form-label">Institute ID</label>
+                    <input type="text" class="form-control" id="inst_id" placeholder="Enter Institute ID">
+                </div>
+                <div class="mb-3">
+                    <label for="cource_type" class="form-label">Course Type</label>
+                    <input type="text" class="form-control" id="cource_type" placeholder="Enter Course Type">
+                </div>
+                <div class="mb-3">
+                    <label for="fee_applied" class="form-label">Fee Applied</label>
+                    <input type="number" class="form-control" id="fee_applied" placeholder="Enter Fee Applied">
+                </div>
+                <div class="mb-3">
+                    <label for="duration_type" class="form-label">Duration Type</label>
+                    <input type="text" class="form-control" id="duration_type" placeholder="Enter Duration Type">
+                </div>
+                <div class="mb-3">
+                    <label for="cource_fullname" class="form-label">Course Full Name</label>
+                    <input type="text" class="form-control" id="cource_fullname" placeholder="Enter Course Full Name">
+                </div>
+                <button type="submit" class="btn btn-primary">Add Course</button>
+            </form>
+            </div>
+        </div>
+        <!-- Table Section -->
+        <div class="col-md-6">
+            <h5 class="mb-3">Course Master Details</h5>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Main Course ID</th>
+                        <th>Course Name</th>
+                        <th>Course Order</th>
+                        <th>Institute ID</th>
+                        <th>Course Type</th>
+                        <th>Fee Applied</th>
+                        <th>Duration Type</th>
+                        <th>Course Full Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Example row, replace with dynamic data as needed -->
+                    <tr>
+                        <td>1</td>
+                        <td>101</td>
+                        <td>Mathematics</td>
+                        <td>1</td>
+                        <td>INST001</td>
+                        <td>Core</td>
+                        <td>5000</td>
+                        <td>Yearly</td>
+                        <td>Bachelor of Mathematics</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Bootstrap JS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

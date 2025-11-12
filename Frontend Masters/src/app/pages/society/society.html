@@ -1,0 +1,193 @@
+<h1>Society Master</h1>
+<div class="container-fluid">
+  <div class="row">
+    <!-- Form Section -->
+    <div class="col-md-4">
+      <div class="card p-3">
+        <h4 *ngIf="!edit_society_info">Add Society</h4>
+        <h4 *ngIf="edit_society_info">Edit Society</h4>
+        
+        <!-- ADD FORM -->
+        <form #formValue="ngForm">
+        <div *ngIf="!edit_society_info">
+          <label>Society Name</label>
+          <input type="text" #society_name="ngModel" [(ngModel)]="society.society_name" class="form-control" name="society_name" required placeholder="e.g., ABC Society"/>
+          <div class="text-danger">
+            @if (society_name.errors?.['required']){
+              <span>This is Required</span>
+            }
+          </div>
+
+          <label>Address</label>
+          <input type="text" #address="ngModel" [(ngModel)]="society.address" class="form-control" name="address"  required placeholder="e.g., Hyderabad, India"/>
+          <div class="text-danger">
+            @if (address.errors?.['required']){
+              <span>This is Required</span>
+            }
+          </div>
+
+          <label>Society Short Code</label>
+          <input type="text" #soc_short_code="ngModel"  [(ngModel)]="society.soc_short_code" class="form-control" name="soc_short_code"  required placeholder="e.g., ABC01"/>
+          <div class="text-danger">
+            @if (soc_short_code.errors?.['required']){
+              <span>This is Required</span>
+            }
+          </div>
+
+          <label>GSTIN</label>
+          <input type="text" #gstin="ngModel" minlength="15"   [(ngModel)]="society.gstin" class="form-control" name="gstin"  required placeholder="e.g., 22AAAAA0000A1Z5" />
+          <div class="text-danger">
+            @if (gstin.errors?.['required']){
+              <span>This is Required</span>
+            }
+             @if (gstin.errors?.['minlength']){
+              <span>Min 15 Char Required</span>
+            }
+
+          </div>
+
+          <label>Society Label</label>
+          <input type="text" #societylabel="ngModel"  [(ngModel)]="society.societylabel" class="form-control" name="societylabel"  required placeholder="e.g., Education / Housing"/>
+          <div class="text-danger">
+            @if (societylabel.errors?.['required']){
+              <span>This is Required</span>
+            }
+          </div>
+
+          <button class="btn btn-primary mt-3" [disabled]="formValue.invalid" (click)="addSociety()">Add</button>
+        </div>
+        </form>
+
+        <!-- EDIT FORM -->
+        <div *ngIf="edit_society_info">
+          <label>Society Name</label>
+          <input type="text" [(ngModel)]="edit_society_info.society_name" class="form-control" />
+
+          <label>Address</label>
+          <input type="text" [(ngModel)]="edit_society_info.address" class="form-control" />
+
+          <label>Society Short Code</label>
+          <input type="text" [(ngModel)]="edit_society_info.soc_short_code" class="form-control" />
+
+          <label>GSTIN</label>
+          <input type="text" [(ngModel)]="edit_society_info.gstin" class="form-control" />
+
+          <label>Society Label</label>
+          <input type="text" [(ngModel)]="edit_society_info.societylabel" class="form-control" />
+
+          <button class="btn btn-success mt-3" (click)="updateSociety()">Update</button>
+          <button class="btn btn-secondary mt-3 ms-2" (click)="cancelEdit()">Cancel</button>
+        </div>
+        
+      </div>
+    </div>
+          
+      
+    
+
+    <!-- Table Section -->
+    <div class="col-md-8">
+      <div class="card p-3">
+        <h4>Society List</h4>
+        
+        
+        <!-- Filters -->
+        <div class="d-flex mb-3 gap-2">
+          <select class="form-select w-auto" [(ngModel)]="filterByLabel" (change)="applyFilters()">
+            <option value="All">All Labels</option>
+            <option *ngFor="let label of uniqueLabels" [value]="label">{{ label }}</option>
+          </select>
+
+          <input type="text" class="form-control w-50" [(ngModel)]="searchTerm" (input)="applyFilters()" placeholder="Search by Name or Short Code" />
+
+          <button class="btn btn-secondary" (click)="resetFilters()">Reset</button>
+        </div>
+
+
+
+
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>S No</th>
+              <th>Society Name</th>
+              <th>Address</th>
+              <th>GSTIN</th>
+              <th>Short Code</th>
+              <th>Label</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let s of filteredSocieties; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ s.society_name }} (ID: {{s.id}})</td>
+              <td>{{ s.address }}</td>
+              <td>{{ s.gstin }}</td>
+              <td>{{ s.soc_short_code }}</td>
+              <td>{{ s.societylabel }}</td>
+              <td>
+                <button class="btn btn-primary btn-sm"
+                        data-bs-toggle="modal"
+                        data-bs-target="#viewModal"
+                        (click)="viewSociety(s)">
+                      <span class="material-icons btn-sm" style="font-size:16px;vertical-align:middle">visibility</span>
+                
+                </button>
+
+                <button class="btn btn-success btn-sm" (click)="editSociety(s)">
+                   <span class="material-icons" style="font-size:16px;vertical-align:middle">edit</span>
+                 
+                </button>
+
+                <button class="btn btn-danger btn-sm" (click)="deleteSociety(s.id)">
+                  <span class="material-icons " style="font-size:16px;vertical-align:middle">delete</span>
+                  
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+<!-- View Modal -->
+<div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="viewModalLabel">Society Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body" *ngIf="selectedSociety">
+        <table class="table table-bordered table-striped">
+          <tbody>
+            <tr>
+              <th>Society Name</th>
+              <td>{{ selectedSociety.society_name }}</td>
+            </tr>
+            <tr>
+              <th>Address</th>
+              <td>{{ selectedSociety.address }}</td>
+            </tr>
+            <tr>
+              <th>GSTIN</th>
+              <td>{{ selectedSociety.gstin }}</td>
+            </tr>
+            <tr>
+              <th>Short Code</th>
+              <td>{{ selectedSociety.soc_short_code }}</td>
+            </tr>
+            <tr>
+              <th>Label</th>
+              <td>{{ selectedSociety.societylabel }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

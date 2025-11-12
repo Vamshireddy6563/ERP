@@ -1,0 +1,70 @@
+ body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+html,body {
+  height: 100%;
+}
+
+
+/* Login card */
+.login-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Header */
+.login-header {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: white;
+  padding: 2rem;
+}
+
+/* Form */
+.login-form {
+  padding: 2rem;
+  text-align: center;
+}
+
+.form-control {
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+
+/* Button */
+.btn-login {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  color: white;
+  display: inline-block;
+}
+/* Container for checkbox + label */
+.remember-me {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+
+/* Checkbox */
+.remember-me input[type="checkbox"] {
+  margin: 0 8px 0 0; /* small gap to the right */
+  transform: scale(1.1); /* slightly bigger */
+}
+
+/* Label */
+.remember-me label {
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+}

@@ -1,0 +1,208 @@
+<h1>Hostel Master</h1>
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- ================= FORM ================= -->
+    <div class="col-md-4">
+      <div class="card p-3">
+        <h4 *ngIf="!edit_hostel_info">Add Hostel</h4>
+        <h4 *ngIf="edit_hostel_info">Edit Hostel</h4>
+
+        <!-- ADD FORM -->
+        <form #addForm="ngForm" *ngIf="!edit_hostel_info" (ngSubmit)="saveHostel(addForm)">
+
+          <!-- Hostel Name -->
+          <label class="mt-2">Hostel Name</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="e.g., NSS Boys Hostel"
+            [(ngModel)]="hostel.hostel_name"
+            name="hostel_name"
+            #hostel_name="ngModel"
+            required
+          />
+          <div class="text-danger">
+            <span *ngIf="hostel_name.invalid && (hostel_name.dirty || addForm.submitted)">
+              This is Required
+            </span>
+          </div>
+
+          <!-- Short Code -->
+          <label class="mt-2">Short Code</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="e.g., NSSBH"
+            maxlength="10"
+            [(ngModel)]="hostel.hostel_shortcode"
+            name="hostel_shortcode"
+            #hostel_shortcode="ngModel"
+            required
+          />
+          <div class="text-danger">
+            <span *ngIf="hostel_shortcode.invalid && (hostel_shortcode.dirty || addForm.submitted)">
+              This is Required
+            </span>
+          </div>
+
+          <!-- City -->
+          <label class="mt-2">City</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="e.g., Hyderabad"
+            [(ngModel)]="hostel.hostel_city"
+            name="hostel_city"
+            #hostel_city="ngModel"
+            required
+          />
+          <div class="text-danger">
+            <span *ngIf="hostel_city.invalid && (hostel_city.dirty || addForm.submitted)">
+              This is Required
+            </span>
+          </div>
+
+          <!-- Address -->
+          <label class="mt-2">Address</label>
+          <textarea
+            class="form-control"
+            placeholder="e.g., 12, MG Road, Hyderabad"
+            [(ngModel)]="hostel.hostel_address"
+            name="hostel_address"
+            #hostel_address="ngModel"
+            required
+          ></textarea>
+          <div class="text-danger">
+            <span *ngIf="hostel_address.invalid && (hostel_address.dirty || addForm.submitted)">
+              This is Required
+            </span>
+          </div>
+
+          <!-- Society ID -->
+          <label class="mt-2">Society ID</label>
+          <input
+            type="number"
+            class="form-control"
+            placeholder="e.g., 1"
+            [(ngModel)]="hostel.society_id"
+            name="society_id"
+            #society_id="ngModel"
+            required
+          />
+          <div class="text-danger">
+            <span *ngIf="society_id.invalid && (society_id.dirty || addForm.submitted)">
+              This is Required
+            </span>
+          </div>
+
+          <button type="submit" class="btn btn-primary mt-3" [disabled]="addForm.invalid">Add</button>
+        </form>
+
+        <!-- EDIT FORM -->
+        <div *ngIf="edit_hostel_info">
+          <label class="mt-2">Hostel Name</label>
+          <input type="text" [(ngModel)]="edit_hostel_info.hostel_name" class="form-control" />
+
+          <label class="mt-2">Short Code</label>
+          <input type="text" [(ngModel)]="edit_hostel_info.hostel_shortcode" class="form-control" maxlength="10" />
+
+          <label class="mt-2">City</label>
+          <input type="text" [(ngModel)]="edit_hostel_info.hostel_city" class="form-control" />
+
+          <label class="mt-2">Address</label>
+          <textarea [(ngModel)]="edit_hostel_info.hostel_address" class="form-control"></textarea>
+
+          <label class="mt-2">Society ID</label>
+          <input type="number" [(ngModel)]="edit_hostel_info.society_id" class="form-control" />
+
+          <button class="btn btn-success mt-3" (click)="updateHostel()">Update</button>
+          <button class="btn btn-secondary mt-3 ms-2" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= LIST ================= -->
+    <div class="col-md-8">
+      <div class="card p-3">
+        <h4>Hostel List</h4>
+
+        <!-- Filters -->
+        <div class="row mb-3">
+          <div class="col-md-3">
+            <label>Filter by City</label>
+            <input type="text" class="form-control" [(ngModel)]="filter.city" placeholder="e.g., Hyderabad" />
+          </div>
+          <div class="col-md-3">
+            <label>Filter by Society ID</label>
+            <input type="number" class="form-control" [(ngModel)]="filter.society_id" placeholder="e.g., 1" />
+          </div>
+          <div class="col-md-4">
+            <label>Search by Name / Code</label>
+            <input type="text" class="form-control" [(ngModel)]="filter.search" placeholder="e.g., NSSBH" />
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-secondary w-100" (click)="resetFilters()">Reset</button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th>S No</th>
+              <th>Name</th>
+              <th>Short Code</th>
+              <th>City</th>
+              <th>Address</th>
+              <th>Society ID</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let h of filteredHostels(); let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ h.hostel_name }}</td>
+              <td>{{ h.hostel_shortcode }}</td>
+              <td>{{ h.hostel_city }}</td>
+              <td>{{ h.hostel_address }}</td>
+              <td>{{ h.society_id }}</td>
+              <td>
+                <button class="btn btn-primary btn-sm buttons" data-bs-toggle="modal" data-bs-target="#viewModal" (click)="viewHostel(h)">
+                  <span class="material-icons" style="font-size:16px;">visibility</span>
+                </button>
+                <button class="btn btn-success btn-sm buttons" (click)="editHostel(h)">
+                  <span class="material-icons" style="font-size:16px;">edit</span>
+                </button>
+                <button class="btn btn-danger btn-sm buttons" (click)="deleteHostel(h)">
+                  <span class="material-icons" style="font-size:16px;">delete</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Modal -->
+  <div class="modal fade" id="viewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Hostel Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" *ngIf="selectedHostel as sh">
+          <table class="table table-bordered table-striped">
+            <tr><th>Name</th><td>{{ sh.hostel_name }}</td></tr>
+            <tr><th>Short Code</th><td>{{ sh.hostel_shortcode }}</td></tr>
+            <tr><th>City</th><td>{{ sh.hostel_city }}</td></tr>
+            <tr><th>Address</th><td>{{ sh.hostel_address }}</td></tr>
+            <tr><th>Society ID</th><td>{{ sh.society_id }}</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

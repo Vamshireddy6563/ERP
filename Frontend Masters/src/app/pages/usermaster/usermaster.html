@@ -1,0 +1,175 @@
+<!-- MAIN HEADING -->
+<h1>User Master</h1>
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- ADD FORM -->
+    <div class="col-md-4">
+      <div class="card p-3">
+        <h4 class="mb-3">{{ edit_user_info ? 'Edit User' : 'Add User' }}</h4>
+        <form #addUserForm="ngForm" (ngSubmit)="onSubmit(addUserForm)">
+
+          <!-- USER NAME -->
+          <div class="mb-3">
+            <label>User Name</label>
+            <input type="text" class="form-control" name="user_name"
+              [(ngModel)]="userModel.user_name" required placeholder="e.g. Rahul Sharma" />
+          </div>
+
+          <!-- EMAIL -->
+          <div class="mb-3">
+            <label>Email</label>
+            <input type="email" class="form-control" name="user_email"
+              [(ngModel)]="userModel.user_email" required placeholder="e.g. rahul@example.com" />
+          </div>
+
+          <!-- MOBILE -->
+          <div class="mb-3">
+            <label>Mobile</label>
+            <input type="text" class="form-control" name="user_mobile"
+              [(ngModel)]="userModel.user_mobile" required pattern="^[0-9]{10}$"
+              placeholder="e.g. 9876543210" />
+          </div>
+
+          <!-- ROLE -->
+          <div class="mb-3">
+            <label>Permission / Role</label>
+            <select class="form-select" name="permission_id" [(ngModel)]="userModel.permission_id" required>
+              <option value="" disabled selected>Select Role</option>
+              <option *ngFor="let role of roles" [value]="role.id">
+                {{ role.permission_type }} (ID: {{ role.id }})
+              </option>
+            </select>
+          </div>
+
+          <!-- INSTITUTE -->
+          <div class="mb-3">
+            <label>Institute</label>
+            <select class="form-select" name="inst_id" [(ngModel)]="userModel.inst_id"
+              (change)="onInstituteChange($event)" required>
+              <option value="" disabled>Select Institute</option>
+              <option *ngFor="let inst of institutes" [value]="inst.id">
+                {{ inst.institute_name }} (ID: {{ inst.id }})
+              </option>
+            </select>
+          </div>
+
+          <!-- CAMPUS (CHECKBOX + PRIMARY RADIO) -->
+          <div class="mb-3" *ngIf="filteredCampuses.length > 0">
+            <label>Select Campuses</label>
+            <div *ngFor="let campus of filteredCampuses" class="form-check d-flex align-items-center">
+              <input
+                class="form-check-input me-2"
+                type="checkbox"
+                [id]="'campus_' + campus.id"
+                [value]="campus.id"
+                (change)="onCampusSelectionChange($event)"
+                [checked]="selectedCampuses.includes(campus.id)" />
+              <label class="form-check-label me-3" [for]="'campus_' + campus.id">
+                {{ campus.campus_name }} (ID: {{ campus.id }})
+              </label>
+
+              <div class="form-check form-check-inline ms-auto">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="primaryCampus"
+                  [value]="campus.id"
+                  [(ngModel)]="primaryCampusId" />
+                <label class="form-check-label">Primary</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- STATUS -->
+          <div class="mb-3">
+            <label>Status</label>
+            <select class="form-select" name="user_status" [(ngModel)]="userModel.user_status" required>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary w-100" type="submit">
+            {{ edit_user_info ? 'Update' : 'Add' }}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- USER LIST -->
+    <div class="col-md-8">
+      <div class="card p-3">
+        <h4 class="mb-3">User List</h4>
+
+        <!-- FILTERS -->
+        <div class="row mb-3">
+          <div class="col-md-3">
+            <label>Filter by Status</label>
+            <select class="form-select" [(ngModel)]="filterStatus" (change)="filterUsers()">
+              <option value="">All</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+
+          <div class="col-md-5">
+            <label>Search by Name / Email</label>
+            <input type="text" class="form-control"
+              placeholder="e.g., Rahul Sharma or rahul@example.com"
+              [(ngModel)]="searchTerm" (input)="filterUsers()" />
+          </div>
+
+          <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-secondary w-100" (click)="resetFilters()">Reset</button>
+          </div>
+        </div>
+
+        <!-- TABLE -->
+        <table class="table table-striped table-bordered">
+          <thead>
+            <tr>
+              <th>S No</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Mobile</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of filteredUsers; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ user.user_name }}</td>
+              <td>{{ user.user_email }}</td>
+              <td>{{ user.user_mobile }}</td>
+              <td>{{ user.role_name }}</td>
+              <td>
+                <span [class.text-success]="user.user_status === 'Active'"
+                      [class.text-danger]="user.user_status === 'Inactive'">
+                  {{ user.user_status }}
+                </span>
+              </td>
+              <td class="text-center">
+                <button class="btn btn-primary btn-sm me-1" (click)="viewUser(user)">
+                  <span class="material-icons" style="font-size:16px;">visibility</span>
+                </button>
+                <button class="btn btn-success btn-sm me-1" (click)="editUser(user)">
+                  <span class="material-icons" style="font-size:16px;">edit</span>
+                </button>
+                <button class="btn btn-danger btn-sm" (click)="deleteUser(user.id)">
+                  <span class="material-icons" style="font-size:16px;">delete</span>
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="filteredUsers.length === 0">
+              <td colspan="7" class="text-center text-muted">No users found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

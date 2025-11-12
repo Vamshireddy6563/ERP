@@ -1,0 +1,49 @@
+.card {
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+.btn-outline-primary i, .btn-outline-success i, .btn-outline-danger i {
+  font-size: 0.9rem;
+}
+
+.table .btn {
+  padding: 4px 8px;
+}
+
+.records-panel {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+h3, h5 {
+  font-weight: 600;
+}
+
+.d-flex.gap-2 > * {
+  margin-right: 10px;
+}
+
+
+@media (max-width: 767px) {
+  .records-panel {
+    max-height: 50vh;
+  }
+}
+
+.badge-academic {
+  color: #28a745; /* Green */
+ 
+}
+
+.badge-competitive {
+  
+  color: #ffc107; /* Yellow */;
+}
+.btts{
+  margin: 3px;
+}

@@ -1,0 +1,120 @@
+
+<div class="container-fluid mt-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="text-primary">Vehicle Route Master</h3>
+  </div>
+
+  <div class="row g-3">
+    <!-- Form -->
+    <div class="col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          {{ editingId ? 'Edit Route' : 'Add Route' }}
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="onSubmit()" #routeForm="ngForm">
+           
+            <div class="mb-3">
+              <label>Campus</label>
+              <select class="form-select" name="campus_id"
+                      [(ngModel)]="route.campus_id" required>
+                      
+                <option value="" disabled>Select Campus</option>
+                <option *ngFor="let campus of campuses" [value]="campus.campus_id">
+                  {{campus.campus_name}} (ID: {{campus.campus_id}})
+                </option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Route Name</label>
+              <input type="text" class="form-control" name="route_name" [(ngModel)]="route.route_name" required placeholder="e.g. North Loop">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Route Short Code</label>
+              <input type="text" class="form-control" name="route_short_code" [(ngModel)]="route.route_short_code" required placeholder="e.g. NL">
+            </div>
+
+            <div class="text-end">
+              <button type="submit" class="btn btn-success me-2" [disabled]="routeForm.invalid">
+                {{ editingId ? 'Update' : 'Save' }}
+              </button>
+              <button type="button" class="btn btn-secondary" (click)="onReset()">Clear</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-header bg-secondary text-white">Routes List</div>
+        <div class="card-body table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>S.No</th>
+                <th>Campus</th>
+                <th>Route Name</th>
+                <th>Short Code</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let r of routes; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{r.campus_id}}</td>
+                <td>{{ r.route_name }}</td>
+                <td>{{ r.route_short_code }}</td>
+                <td>
+                  <button
+                  class="btn btn-primary buttons btn-sm"
+                  data-bs-toggle="modal"
+                  data-bs-target="#viewModal"
+                  (click)="onView(r)">
+                  View
+                </button>
+                  <button class="btn btn-sm buttons btn-primary me-1" (click)="onEdit(r)">Edit</button>
+                  <button class="btn btn-sm buttons btn-danger" (click)="onDelete(r.id)">Delete</button>
+                </td>
+              </tr>
+              <tr *ngIf="routes.length === 0">
+                <td colspan="5" class="text-center text-muted">No records found</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- View Route Modal -->
+<div class="modal fade" id="viewModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Route Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body" *ngIf="selectedRoute">
+        <table class="table table-bordered table-striped">
+          <tbody>
+            <tr><th>Campus ID</th><td>{{ selectedRoute.campus_id }}</td></tr>
+            <tr><th>Route Name</th><td>{{ selectedRoute.route_name }}</td></tr>
+            <tr><th>Route Short Code</th><td>{{ selectedRoute.route_short_code }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

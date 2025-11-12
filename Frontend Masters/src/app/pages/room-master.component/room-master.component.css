@@ -1,0 +1,3 @@
+.card-header { font-weight: 600; }
+.table th, .table td { vertical-align: middle; }
+.form-control, .form-select { box-sizing: border-box; }

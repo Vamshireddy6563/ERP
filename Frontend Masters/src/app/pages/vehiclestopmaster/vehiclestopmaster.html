@@ -1,0 +1,112 @@
+<div class="container mt-3">
+  <h2>Vehicle Stop Master</h2>
+  
+  <div class="row">
+    <!-- Create / Edit Form -->
+    <div class="col-md-5">
+      <div class="card p-3">
+        <h5>{{ editingId ? 'Edit Vehicle Stop' : 'Create Vehicle Stop' }}</h5>
+        <form (ngSubmit)="onSubmit()">
+
+
+
+          <label class="mt-2">Route ID</label>
+          <select class="form-select" [(ngModel)]="vehicleStop.route_id" name="route_id" required>
+            <option value="">-- Select route_id --</option>
+            <option *ngFor="let fmm of routes" [value]="fmm.id">
+              {{ fmm.id }} 
+            </option>
+          </select>
+
+          
+          <div class="mb-3">
+            <label>From Stop</label>
+            <input type="text" [(ngModel)]="vehicleStop.from_stop" name="from_stop" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label>To Stop</label>
+            <input type="text" [(ngModel)]="vehicleStop.to_stop" name="to_stop" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label>Fee</label>
+            <input type="number" [(ngModel)]="vehicleStop.fee" name="fee" class="form-control" required>
+          </div>
+         <label class="mt-2">Year ID</label>
+          <select class="form-select" [(ngModel)]="vehicleStop.year_id" name="route_id" required>
+            <option value="">-- Select year_id --</option>
+            <option *ngFor="let fmm of years" [value]="fmm.year_id">
+              {{ fmm.year_id }} 
+            </option>
+          </select>
+          <button type="submit" class="btn btn-primary">{{ editingId ? 'Update' : 'Create' }}</button>
+          <button type="button" class="btn btn-secondary ms-2" (click)="onReset()">Reset</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- List Table -->
+    <div class="col-md-7">
+      <div class="card p-3">
+        <h5>Vehicle Stops List</h5>
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>S.NO</th>
+              <th>Route ID</th>
+              <th>From Stop</th>
+              <th>To Stop</th>
+              <th>Fee</th>
+              <th>Year ID</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let vs of vehicleStops;let i=index">
+              <td>{{ i+1}}</td>
+              <td>{{ vs.route_id }}</td>
+              <td>{{ vs.from_stop }}</td>
+              <td>{{ vs.to_stop }}</td>
+              <td>{{ vs.fee }}</td>
+              <td>{{ vs.year_id }}</td>
+              <td>
+                <button class="btn btn-sm btn-info me-1" (click)="viewVehicleStop(vs)">View</button>
+                <button class="btn btn-sm btn-warning me-1" (click)="editVehicleStop(vs)">Edit</button>
+                <button class="btn btn-sm btn-danger" (click)="deleteVehicleStop(vs.id!)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Modal -->
+  <div class="modal" tabindex="-1" [ngClass]="{'show d-block': viewModalData}" *ngIf="viewModalData">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Vehicle Stop Details</h5>
+          <button type="button" class="btn-close" (click)="closeModal()"></button>
+        </div>
+        <div class="modal-body">
+
+        <table class="table table-bordered table-striped" >
+
+          <tr><th>ID</th><td>{{ viewModalData.id }}</td></tr>
+          <tr><th>Route Id</th><td>{{ viewModalData.route_id }}</td></tr>
+          <tr><th>From Stop</th><td>{{ viewModalData.from_stop }}</td></tr>
+          <tr><th>To Stop</th><td>{{ viewModalData.to_stop }}</td></tr>
+          <tr><th>Fee</th><td>{{ viewModalData.fee }}</td></tr>
+          <tr><th>Year Id</th><td>{{ viewModalData.year_id }}</td></tr>
+        
+        
+        </table>
+          
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="closeModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

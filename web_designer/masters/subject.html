@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Subject Master - ERP School Project</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <div class="row">
+        <!-- Subject Master Form -->
+        <div class="col-md-6">
+            <h4 class="mb-4">Subject Master</h4>
+            <form id="subjectForm">
+                <div class="mb-3">
+                    <label for="id" class="form-label">ID</label>
+                    <input type="text" class="form-control" id="id" name="id" required>
+                </div>
+                <div class="mb-3">
+                    <label for="subject_name" class="form-label">Subject Name</label>
+                    <input type="text" class="form-control" id="subject_name" name="subject_name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="sub_shortcode" class="form-label">Subject Shortcode</label>
+                    <input type="text" class="form-control" id="sub_shortcode" name="sub_shortcode" required>
+                </div>
+                <div class="mb-3">
+                    <label for="subjectlabel" class="form-label">Subject Label</label>
+                    <input type="text" class="form-control" id="subjectlabel" name="subjectlabel" required>
+                </div>
+                <div class="mb-3">
+                    <label for="inst_id" class="form-label">Institute ID</label>
+                    <input type="text" class="form-control" id="inst_id" name="inst_id" required>
+                </div>
+                <div class="mb-3">
+                    <label for="cocurricular" class="form-label">Co-curricular</label>
+                    <select class="form-select" id="cocurricular" name="cocurricular" required>
+                        <option value="">Select</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Subject</button>
+            </form>
+        </div>
+        <!-- Subject Master Details Table -->
+        <div class="col-md-6">
+            <h4 class="mb-4">Subject Master Details</h4>
+            <table class="table table-bordered table-striped" id="subjectTable">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Subject Name</th>
+                        <th>Shortcode</th>
+                        <th>Label</th>
+                        <th>Institute ID</th>
+                        <th>Co-curricular</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Dynamic rows will appear here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Bootstrap JS CDN (for form validation, optional) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById('subjectForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    // Get form values
+    const id = document.getElementById('id').value;
+    const subject_name = document.getElementById('subject_name').value;
+    const sub_shortcode = document.getElementById('sub_shortcode').value;
+    const subjectlabel = document.getElementById('subjectlabel').value;
+    const inst_id = document.getElementById('inst_id').value;
+    const cocurricular = document.getElementById('cocurricular').value;
+
+    // Insert row into table
+    const table = document.getElementById('subjectTable').getElementsByTagName('tbody')[0];
+    const newRow = table.insertRow();
+    newRow.insertCell(0).innerText = id;
+    newRow.insertCell(1).innerText = subject_name;
+    newRow.insertCell(2).innerText = sub_shortcode;
+    newRow.insertCell(3).innerText = subjectlabel;
+    newRow.insertCell(4).innerText = inst_id;
+    newRow.insertCell(5).innerText = cocurricular;
+
+    // Reset form
+    this.reset();
+});
+</script>
+</body>
+</html>

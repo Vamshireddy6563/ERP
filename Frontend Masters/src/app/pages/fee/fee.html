@@ -1,0 +1,229 @@
+<h1>Fee Master</h1>
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- ================= FORM SECTION ================= -->
+    <div class="col-md-4">
+      <div class="card p-3">
+        <!-- Add Form -->
+        <h4 *ngIf="!edit_fee_info">Add Fee</h4>
+        <form #addForm="ngForm" *ngIf="!edit_fee_info" (ngSubmit)="saveFee(addForm)">
+          <div class="col-md-6 mb-3">
+              <label>Fee Main Master</label>
+              <select class="form-select" name="feemainmaster_id"
+                      [(ngModel)]="fee.fee_main_master_id" required>
+                      
+                <option value="" disabled>Select fee main master</option>
+                <option *ngFor="let feesm of feeMainMasters" [value]="feesm.fee_main_master_id">
+                  {{feesm.main_fee_name}} (ID: {{feesm.fee_main_master_id}})
+                </option>
+              </select>
+            </div>
+          <label class="mt-2">Fee Name</label>
+          <input type="text" class="form-control" [(ngModel)]="fee.fee_name" name="fee_name" required />
+
+          <label class="mt-2">Fee Shortcode</label>
+          <input type="text" class="form-control" [(ngModel)]="fee.fee_shortcode" name="fee_shortcode" required />
+
+          <div class="row mt-3">
+            <div class="col-md-6">
+              <label>Concession</label>
+              <select class="form-select" [(ngModel)]="fee.concession" name="concession" required>
+                <option [value]="false">No</option>
+                <option [value]="true">Yes</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label>Fine Applied</label>
+              <select class="form-select" [(ngModel)]="fee.fine_applied" name="fine_applied" required>
+                <option [value]="false">No</option>
+                <option [value]="true">Yes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row mt-3">
+            <div class="col-md-6">
+              <label>Refundable</label>
+              <select class="form-select" [(ngModel)]="fee.refundable" name="refundable" required>
+                <option [value]="false">No</option>
+                <option [value]="true">Yes</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label>Is Material</label>
+              <select class="form-select" [(ngModel)]="fee.is_material" name="is_material" required>
+                <option [value]="false">No</option>
+                <option [value]="true">Yes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+              <label>Society</label>
+              <select class="form-select" name="fsociety_id"
+                      [(ngModel)]="fee.feesociety_id" required>
+                      
+                <option value="" disabled>Society</option>
+                <option *ngFor="let soc of societies" [value]="soc.id">
+                  {{soc.society_name}} (ID: {{soc.id}})
+                </option>
+              </select>
+            </div>
+
+          <label class="mt-3">GST (%)</label>
+          <input type="number" class="form-control" step="0.01" [(ngModel)]="fee.feegst" name="feegst" />
+
+          <label class="mt-3">GST Category</label>
+          <input type="text" class="form-control" [(ngModel)]="fee.feegstcat" name="feegstcat" />
+
+          <button type="submit" class="btn btn-primary mt-3 w-100" [disabled]="addForm.invalid">Add Fee</button>
+        </form>
+
+        <!-- Edit Form -->
+        <div *ngIf="edit_fee_info">
+          <h4>Edit Fee</h4>
+          <label class="mt-2">Fee Main ID</label>
+          <input type="number" class="form-control" [(ngModel)]="edit_fee_info.fee_main_master_id" name="edit_fee_main_master_id" required />
+
+          <label class="mt-2">Fee Name</label>
+          <input type="text" class="form-control" [(ngModel)]="edit_fee_info.fee_name" name="edit_fee_name" required />
+
+          <label class="mt-2">Fee Shortcode</label>
+          <input type="text" class="form-control" [(ngModel)]="edit_fee_info.fee_shortcode" name="edit_fee_shortcode" required />
+
+          <div class="row mt-3">
+            <div class="col-md-6">
+              <label>Concession</label>
+              <select class="form-select" [(ngModel)]="edit_fee_info.concession" name="edit_concession">
+                <option [value]="false">No</option>
+                <option [value]="true">Yes</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label>Fine Applied</label>
+              <select class="form-select" [(ngModel)]="edit_fee_info.fine_applied" name="edit_fine_applied">
+                <option [value]="false">No</option>
+                <option [value]="true">Yes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row mt-3">
+            <div class="col-md-6">
+              <label>Refundable</label>
+              <select class="form-select" [(ngModel)]="edit_fee_info.refundable" name="edit_refundable">
+                <option [value]="false">No</option>
+                <option [value]="true">Yes</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label>Is Material</label>
+              <select class="form-select" [(ngModel)]="edit_fee_info.is_material" name="edit_is_material">
+                <option [value]="false">No</option>
+                <option [value]="true">Yes</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="mt-3">Fee Society ID</label>
+          <input type="number" class="form-control" [(ngModel)]="edit_fee_info.feesociety_id" name="edit_feesociety_id" required />
+
+          <label class="mt-3">GST (%)</label>
+          <input type="number" class="form-control" step="0.01" [(ngModel)]="edit_fee_info.feegst" name="edit_feegst" />
+
+          <label class="mt-3">GST Category</label>
+          <input type="text" class="form-control" [(ngModel)]="edit_fee_info.feegstcat" name="edit_feegstcat" />
+
+          <div class="mt-3">
+            <button class="btn btn-success" (click)="updateFee()">Update</button>
+            <button class="btn btn-secondary ms-2" (click)="cancelEdit()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= LIST SECTION ================= -->
+    <div class="col-md-8">
+      <div class="card p-3">
+        <h4>Fee List</h4>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label>Search by Name / Code</label>
+            <input type="text" class="form-control" placeholder="e.g., Tuition Fee or TUI" [(ngModel)]="filter.search" />
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-secondary w-100" (click)="resetFilters()">Reset</button>
+          </div>
+        </div>
+
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th>S No</th>
+              <th>Fee Name</th>
+              <th>Shortcode</th>
+              <th>Concession</th>
+              <th>Fine</th>
+              <th>Refund</th>
+              <th>GST %</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let f of filteredFees(); let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ f.fee_name }}</td>
+              <td>{{ f.fee_shortcode }}</td>
+              <td>{{ f.concession ? 'Yes' : 'No' }}</td>
+              <td>{{ f.fine_applied ? 'Yes' : 'No' }}</td>
+              <td>{{ f.refundable ? 'Yes' : 'No' }}</td>
+              <td>{{ f.feegst }}</td>
+              <td>
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#viewFeeModal" (click)="viewFee(f)">
+                  <span class="material-icons" style="font-size:16px;">visibility</span>
+                </button>
+                <button class="btn btn-success btn-sm" (click)="editFee(f)">
+                  <span class="material-icons" style="font-size:16px;">edit</span>
+                </button>
+                <button class="btn btn-danger btn-sm" (click)="deleteFee(f)">
+                  <span class="material-icons" style="font-size:16px;">delete</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= VIEW MODAL ================= -->
+<div class="modal fade" id="viewFeeModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Fee Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" *ngIf="selectedFee as sf">
+        <table class="table table-bordered table-striped">
+          <tbody>
+            <tr><th>Fee Name</th><td>{{ sf.fee_name }}</td></tr>
+            <tr><th>Fee Shortcode</th><td>{{ sf.fee_shortcode }}</td></tr>
+            <tr><th>Fee Main Master ID</th><td>{{ sf.fee_main_master_id }}</td></tr>
+            <tr><th>Concession</th><td>{{ sf.concession ? 'Yes' : 'No' }}</td></tr>
+            <tr><th>Fine Applied</th><td>{{ sf.fine_applied ? 'Yes' : 'No' }}</td></tr>
+            <tr><th>Refundable</th><td>{{ sf.refundable ? 'Yes' : 'No' }}</td></tr>
+            <tr><th>Is Material</th><td>{{ sf.is_material ? 'Yes' : 'No' }}</td></tr>
+            <tr><th>Fee Society ID</th><td>{{ sf.feesociety_id }}</td></tr>
+            <tr><th>GST (%)</th><td>{{ sf.feegst }}</td></tr>
+            <tr><th>GST Category</th><td>{{ sf.feegstcat }}</td></tr>
+            <tr><th>Fee ID</th><td>{{ sf.fee_master_id }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

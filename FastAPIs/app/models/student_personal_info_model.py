@@ -1,0 +1,37 @@
+from sqlalchemy import Column, Integer, String, DECIMAL, Date, Text
+from app.database import Base
+
+class StudentPersonalInfo(Base):
+    __tablename__ = "student_personal_info"
+
+    student_id = Column(Integer, primary_key=True, index=True)
+    first_name = Column(String(50), nullable=False)
+    surname = Column(String(50), nullable=False)
+    father_name = Column(String(50), nullable=False)
+    mother_name = Column(String(50), nullable=False)
+    gender = Column(String(10), nullable=False)
+    mobile_no = Column(String(15), nullable=False)
+    street = Column(String(100), nullable=False)
+    city = Column(String(50), nullable=False)
+    district = Column(String(50), nullable=False)
+    state = Column(String(50), nullable=False)
+    zip = Column(String(10), nullable=False)
+    father_occupation = Column(String(50), nullable=False)
+    father_annual_income = Column(DECIMAL(10, 2), nullable=False)
+    nationality = Column(String(25), nullable=False, default="india")
+    religion = Column(String(25), nullable=False)
+    email = Column(String(50), nullable=False)
+    mole1 = Column(Text, nullable=False)
+    mole2 = Column(Text, nullable=False)
+    caste = Column(String(25), nullable=False)
+    sub_caste = Column(String(25), nullable=False)
+    student_no = Column(Integer, nullable=False)
+    admission_no = Column(String(25), nullable=False)
+    student_status = Column(String(25), nullable=False)
+    dob = Column(Date, nullable=False)
+    previous_course = Column(String(50), nullable=False)
+    previous_school = Column(String(100), nullable=False)
+    previous_city = Column(String(50), nullable=False)
+    previous_marks = Column(DECIMAL(5, 2), nullable=False)
+    land_number = Column(String(100), nullable=False)
+    aadhar_no = Column(String(16), nullable=False)

@@ -1,0 +1,135 @@
+
+<div class="container-fluid mt-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="text-primary">Floor Master</h3>
+  </div>
+
+  <div class="row g-3">
+    <!-- LEFT SIDE: Form -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          {{ isEditing ? 'Edit Floor' : 'Add Floor' }}
+        </div>
+        <div class="card-body">
+          <form>
+            <div class="mb-2">
+              <label>Floor Name</label>
+              <input type="text" class="form-control" [(ngModel)]="floor.floorname" name="floorname" placeholder="Enter Floor Name">
+            </div>
+
+            <div class="mb-2">
+              <label>Floor Code</label>
+              <input type="text" class="form-control" [(ngModel)]="floor.floorcode" name="floorcode" placeholder="Enter Floor Code">
+            </div>
+
+             <div class="mb-3">
+              <label>Hostel </label>
+              <select class="form-select" name="hostel_id"
+
+              [(ngModel)]="floor.hostel_id">
+                      
+                <option value="" disabled>Select Hostel</option>
+                <option *ngFor="let inst of hostel" [value]="inst.hostel_id">
+                  {{inst.hostel_name}} (ID: {{inst.hostel_id}})
+                </option>
+              </select>
+            </div>
+
+
+           <div class="mb-3">
+              <label>Campus</label>
+              <select class="form-select" name="campus_id"
+                      [(ngModel)]="floor.campus_id" required>
+                      
+                <option value="" disabled>Select Campus</option>
+                <option *ngFor="let campus of campuses" [value]="campus.campus_id">
+                  {{campus.campus_name}} (ID: {{campus.campus_id}})
+                </option>
+              </select>
+            </div>
+
+            <div class="text-end mt-3">
+              <button class="btn btn-success me-2" type="button" (click)="saveFloor()">
+                {{ isEditing ? 'Update' : 'Save' }}
+              </button>
+              <button class="btn btn-secondary" type="button" (click)="resetForm()">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: Table -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">Floor List</div>
+        <div class="card-body table-responsive">
+          <table class="table table-bordered table-striped align-middle">
+            <thead>
+              <tr>
+                <th>S NO</th>
+                <th>Floor Name</th>
+                <th>Floor Code</th>
+                <th>Hostel ID</th>
+                <th>Campus ID</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let f of floorList; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ f.floorname }}</td>
+                <td>{{ f.floorcode }}</td>
+                <td>{{ f.hostel_id }}</td>
+                <td>{{ f.campus_id }}</td>
+                <td>
+                  <!-- View Button -->
+                  <button class="btn btn-sm btn-info me-1" data-bs-toggle="modal" data-bs-target="#viewModal" (click)="viewFloor(f)">
+                    <i class="material-icons" style="font-size:16px">visibility</i>
+                  </button>
+
+                  <!-- Edit Button -->
+                  <button class="btn btn-sm btn-primary me-1" (click)="editFloor(f)">
+                     <i class="material-icons" style="font-size:16px">edit</i>
+                  </button>
+
+                  <!-- Delete Button -->
+                  <button class="btn btn-sm btn-danger" (click)="deleteFloor(f.id)">
+                     <i class="material-icons" style="font-size:16px">delete</i>
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="floorList.length === 0">
+                <td colspan="6" class="text-center text-muted">No records found</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- View Modal -->
+<div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="viewModalLabel">Floor Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered">
+          <tr><th>Floor Name</th><td>{{ selectedFloor?.floorname }}</td></tr>
+          <tr><th>Floor Code</th><td>{{ selectedFloor?.floorcode }}</td></tr>
+          <tr><th>Hostel ID</th><td>{{ selectedFloor?.hostel_id }}</td></tr>
+          <tr><th>Campus ID</th><td>{{ selectedFloor?.campus_id }}</td></tr>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

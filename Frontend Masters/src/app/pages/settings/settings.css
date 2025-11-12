@@ -1,0 +1,25 @@
+
+h1.h3 {
+  font-weight: bold;
+  color: #3949ab;
+}
+
+.setting-card {
+  border-radius: 10px;
+  border: none;
+  transition: transform 0.2s ease-in-out;
+}
+
+.setting-card:hover {
+  transform: translateY(-4px);
+}
+
+.setting-card .btn {
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+.list-group-item {
+  font-size: 14px;
+}

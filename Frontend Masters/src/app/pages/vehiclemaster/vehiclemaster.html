@@ -1,0 +1,250 @@
+<div class="container-fluid mt-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="text-primary">Vehicle Master</h3>
+  </div>
+
+  <div class="row g-3">
+    <!-- LEFT: Add/Edit Vehicle Form -->
+    <div class="col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          {{ isEditing ? 'Edit Vehicle' : 'Add Vehicle' }}
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="saveVehicle()" #vehicleForm="ngForm">
+            <div class="mb-3">
+              <label class="form-label">Vehicle No</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="vehicle.vehicle_no"
+                name="vehicle_no"
+                maxlength="20"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Device IMEI</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="vehicle.device_imei"
+                name="device_imei"
+                maxlength="20"
+                required
+              />
+            </div>
+            <div class="mb-3">
+  <label for="institute">Institute</label>
+  <select
+    id="institute"
+    class="form-select"
+    name="inst_id"
+    [(ngModel)]="vehicle.inst_id"
+    required>
+    <option [ngValue]="null" disabled>Select Institute</option>
+    <option *ngFor="let inst of institutes" [ngValue]="inst.id">
+      {{ inst.institute_name }} (ID: {{ inst.id }})
+    </option>
+  </select>
+</div>
+
+             
+
+            <div class="mb-3">
+              <label class="form-label">Vehicle Reg No</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="vehicle.vehicle_regno"
+                name="vehicle_regno"
+                maxlength="20"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Bus No</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="vehicle.busno"
+                name="busno"
+                maxlength="20"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Bus Route</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="vehicle.busroute"
+                name="busroute"
+                maxlength="20"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Embed Tag</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="vehicle.embedtag"
+                name="embedtag"
+                maxlength="20"
+              />
+            </div>
+
+            <div class="d-flex gap-2">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="!vehicleForm.form.valid"
+              >
+                {{ isEditing ? 'Update' : 'Save' }}
+              </button>
+              <button type="button" class="btn btn-secondary" (click)="resetForm()">
+                Reset
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Vehicle List Table -->
+    <div class="col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light fw-bold">Vehicle List</div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+              <thead class="table-primary text-center">
+                <tr>
+                  <th>S NO</th>
+                  <th>Vehicle No</th>
+                  <th>Device IMEI</th>
+                  <th>Reg No</th>
+                  <th>Bus No</th>
+                  <th>Route</th>
+                  <th>Inst ID</th>
+                  <th>Embed Tag</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody *ngIf="vehicleList && vehicleList.length > 0; else noData">
+                <tr *ngFor="let item of vehicleList; let i = index" class="text-center">
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ item.vehicle_no }}</td>
+                  <td>{{ item.device_imei }}</td>
+                  <td>{{ item.vehicle_regno }}</td>
+                  <td>{{ item.busno }}</td>
+                  <td>{{ item.busroute }}</td>
+                  <td>{{ item.inst_id }}</td>
+                  <td>{{ item.embedtag }}</td>
+                  <td>
+                    <button
+                      class="btn btn-sm btn-info me-1"
+                      data-bs-toggle="modal"
+                      data-bs-target="#viewVehicleModal"
+                      (click)="viewVehicle(item)"
+                    >
+                      <i class="material-icons" style="font-size:16px">visibility</i>
+                    </button>
+                    <button
+                      class="btn btn-sm btn-primary me-1"
+                      (click)="editVehicle(item)"
+                    >
+                      <i class="material-icons" style="font-size:16px">edit</i>
+                  </button>
+                    <button
+                      class="btn btn-sm btn-danger"
+                      (click)="deleteVehicle(item.id!)"
+                    >
+                      <i class="material-icons" style="font-size:16px">delete</i>
+                  
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+
+              <ng-template #noData>
+                <tr>
+                  <td colspan="9" class="text-center text-muted py-3">
+                    No records found
+                  </td>
+                </tr>
+              </ng-template>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div
+  class="modal fade"
+  id="viewVehicleModal"
+  tabindex="-1"
+  aria-labelledby="viewVehicleModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="viewVehicleModalLabel">View Vehicle Details</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered mb-0">
+          <tr>
+            <th>Vehicle No</th>
+            <td>{{ viewData?.vehicle_no }}</td>
+          </tr>
+          <tr>
+            <th>Device IMEI</th>
+            <td>{{ viewData?.device_imei }}</td>
+          </tr>
+          <tr>
+            <th>Inst ID</th>
+            <td>{{ viewData?.inst_id }}</td>
+          </tr>
+          <tr>
+            <th>Reg No</th>
+            <td>{{ viewData?.vehicle_regno }}</td>
+          </tr>
+          <tr>
+            <th>Bus No</th>
+            <td>{{ viewData?.busno }}</td>
+          </tr>
+          <tr>
+            <th>Bus Route</th>
+            <td>{{ viewData?.busroute }}</td>
+          </tr>
+          <tr>
+            <th>Embed Tag</th>
+            <td>{{ viewData?.embedtag }}</td>
+          </tr>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-bs-dismiss="modal"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

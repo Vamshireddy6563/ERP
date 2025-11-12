@@ -1,0 +1,36 @@
+.card {
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  border-radius: 6px;
+}
+
+h4 {
+  font-weight: 600;
+}
+
+form .mb-3 label {
+  font-weight: 500;
+}
+
+.table th, .table td {
+  vertical-align: middle;
+}
+
+.table thead th {
+  background: #f8f9fa;
+}
+
+button {
+  min-width: 36px;
+}
+
+.form-check {
+  margin-bottom: 5px;
+}
+
+.form-check-inline label {
+  font-size: 0.9rem;
+}
+
+.form-check-input[type="radio"] {
+  margin-top: 0.2rem;
+}

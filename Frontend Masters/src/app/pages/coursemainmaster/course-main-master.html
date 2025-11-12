@@ -1,0 +1,201 @@
+<h1>Course Main Master</h1>
+<div class="container-fluid">
+  <div class="row">
+    <!-- Left Side Form -->
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h4 *ngIf="!editCourse">Add Course</h4>
+        <h4 *ngIf="editCourse">Edit Course</h4>
+
+        <form #courseForm="ngForm" (ngSubmit)="onSubmit(courseForm)">
+          <div class="row g-2">
+
+            <!-- Institute Dropdown -->
+            <div class="col-md-6">
+              <label>Institute</label>
+              <select
+                class="form-select"
+                name="inst_id"
+                [(ngModel)]="course.inst_id"
+                #inst_id="ngModel"
+                required
+              >
+                <option [ngValue]="0">-- Select Institute --</option>
+                <option *ngFor="let i of institutes" [ngValue]="i.id">
+                  {{ i.institute_name }} (ID: {{ i.id }})
+                </option>
+              </select>
+              <div class="text-danger" *ngIf="inst_id.invalid && (inst_id.dirty || courseForm.submitted)">
+                This is Required
+              </div>
+            </div>
+
+            <!-- Course Type -->
+            <div class="col-md-6">
+              <label>Course Type</label>
+              <select name="course_type" [(ngModel)]="course.course_type" class="form-select" required>
+                <option [ngValue]="null">-Select Course Type-</option>
+                <option [ngValue]="0">Academic</option>
+                <option [ngValue]="1">Competitive</option>
+              </select>
+              <div class="text-danger" *ngIf="courseForm.submitted && course.course_type === null">
+                This is required
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label>Main Course Name</label>
+              <input type="text" name="course_main_name" [(ngModel)]="course.course_main_name" class="form-control"
+                placeholder="Main Course" required maxlength="150" />
+              <div class="text-danger" *ngIf="courseForm.submitted && !course.course_main_name">This is required</div>
+            </div>
+
+            <div class="col-md-6">
+              <label>Course Main Code</label>
+              <input type="text" name="course_main_code" [(ngModel)]="course.course_main_code" class="form-control"
+                placeholder="Course Main Code" required maxlength="50" />
+              <div class="text-danger" *ngIf="courseForm.submitted && !course.course_main_code">This is required</div>
+            </div>
+
+            <div class="col-12">
+              <label>Full Course Name</label>
+              <input type="text" name="full_course_name" [(ngModel)]="course.full_course_name" class="form-control"
+                placeholder="Full Course Name" required maxlength="255" />
+              <div class="text-danger" *ngIf="courseForm.submitted && !course.full_course_name">This is required</div>
+            </div>
+
+            <div class="col-md-4">
+              <label>Duration</label>
+              <input type="number" name="course_duration" [(ngModel)]="course.course_duration" class="form-control"
+                min="0" required />
+              <div class="text-danger"
+                *ngIf="courseForm.submitted && (course.course_duration === null || course.course_duration === undefined)">
+                This is required
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <label>Duration Type</label>
+              <select name="duration_type" [(ngModel)]="course.duration_type" class="form-select" required>
+                <option value="">-Select Duration Type-</option>
+                <option *ngFor="let d of durationTypes" [value]="d">{{ d }}</option>
+              </select>
+              <div class="text-danger" *ngIf="courseForm.submitted && !course.duration_type">This is required</div>
+            </div>
+
+            <div class="col-md-4">
+              <label>Course Mode</label>
+              <select name="course_mode" [(ngModel)]="course.course_mode" class="form-select" required>
+                <option value="">-Select Course Mode-</option>
+                <option *ngFor="let m of courseModes" [value]="m">{{ m }}</option>
+              </select>
+              <div class="text-danger" *ngIf="courseForm.submitted && !course.course_mode">This is required</div>
+            </div>
+
+            <div class="col-md-6">
+              <label>Fee Applied (₹)</label>
+              <input type="number" name="fee_applied" [(ngModel)]="course.fee_applied" class="form-control" min="0" />
+            </div>
+
+            <div class="col-md-6">
+              <label>Course Code</label>
+              <input type="text" name="course_code" [(ngModel)]="course.course_code" class="form-control"
+                placeholder="Course Code" required maxlength="50" />
+              <div class="text-danger" *ngIf="courseForm.submitted && !course.course_code">This is required</div>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <button type="submit" class="btn btn-primary" [disabled]="courseForm.invalid">Submit</button>
+            <button type="button" class="btn btn-secondary ms-2" (click)="resetForm()">Reset</button>
+            <button *ngIf="editCourse" type="button" class="btn btn-secondary ms-2" (click)="cancelEdit()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right Side Table -->
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h4>Course List</h4>
+
+        <div class="records-panel">
+          <table class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>S No</th>
+                <th>Main Name</th>
+                <th>Course Type</th> 
+                <th>Fee</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let c of filteredCourses; let i = index">
+                <td>{{ i + 1 }}</td>
+                 <td class="text-primary">{{ c.course_main_name }}</td>
+
+               
+                <td>
+                  <span 
+  [ngClass]="+c.course_type === 0 ? 'badge-academic' : 'badge-competitive'" 
+  class="badge">
+  {{ +c.course_type === 0 ? 'Academic' : 'Competitive' }}
+</span>
+
+
+                  
+                </td>
+
+                <td>{{ c.fee_applied }}</td>
+                  <td>
+                  <button class="btn btn-primary btn-sm btts" data-bs-toggle="modal" data-bs-target="#viewModal"
+                    (click)="viewCourse(c)">
+                    <i class="material-icons" style="font-size:16px">visibility</i>
+                  </button>
+                  <button class="btn btn-success btn-sm btts" (click)="editCourseRecord(c)">
+                    <i class="material-icons" style="font-size:16px">edit</i>
+                  </button>
+                  <button class="btn btn-danger btn-sm btts" (click)="deleteCourse(c.id)">
+                    <i class="material-icons" style="font-size:16px">delete</i>
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="filteredCourses.length === 0">
+                <td colspan="9" class="text-center">No records found.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- View Modal -->
+<div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="viewModalLabel">Course Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body" *ngIf="selectedCourse">
+        <table class="table table-bordered table-striped">
+          <tbody>
+            <tr><th>Main Name</th><td>{{ selectedCourse.course_main_name }}</td></tr>
+            <tr><th>Main Code</th><td>{{ selectedCourse.course_main_code }}</td></tr>
+            <tr><th>Full Name</th><td>{{ selectedCourse.full_course_name }}</td></tr>
+            <tr><th>Duration</th><td>{{ selectedCourse.course_duration }} {{ selectedCourse.duration_type }}</td></tr>
+            <tr><th>Mode</th><td>{{ selectedCourse.course_mode }}</td></tr>
+            <tr><th>Course Type</th><td>{{ getCourseTypeLabel(selectedCourse.course_type) }}</td></tr>
+            <tr><th>Fee</th><td>{{ selectedCourse.fee_applied }}</td></tr>
+            <tr><th>Institute</th><td>{{ getInstituteName(selectedCourse.inst_id) }}</td></tr>
+            <tr><th>Course Code</th><td>{{ selectedCourse.course_code }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

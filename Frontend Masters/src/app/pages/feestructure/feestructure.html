@@ -1,0 +1,302 @@
+<div class="container-fluid mt-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="text-primary">Fee Structure Master</h3>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="#">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Fee Structure</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="row g-3">
+    <!-- LEFT SIDE: Form -->
+    <div class="col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          {{ editingId ? 'Edit Fee Structure' : 'Add Fee Structure' }}
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="onSubmit()" #feeForm="ngForm">
+
+            <div class="row">
+
+               <div class="col-md-6 mb-3">
+              <label>Fee Main Master</label>
+              <select class="form-select" name="feemainmaster_id"
+                      [(ngModel)]="fee.fee_main_master_id" required>
+                      
+                <option value="" disabled>Select fee main master</option>
+                <option *ngFor="let feesm of feemain" [value]="feesm.fee_main_master_id">
+                  {{feesm.main_fee_name}} (ID: {{feesm.fee_main_master_id}})
+                </option>
+              </select>
+            </div>
+
+             
+
+              <div class="col-md-6 mb-3">
+              <label>Fee Master</label>
+              <select class="form-select" name="feemaster_id"
+                      [(ngModel)]="fee.fee_master_id" required>
+                      
+                <option value="" disabled>Select fee  master</option>
+                <option *ngFor="let fee of feemaster" [value]="fee.fee_master_id">
+                  {{fee.fee_name}} (ID: {{fee.fee_master_id}})
+                </option>
+              </select>
+            </div>
+
+              <!-- <div class="col-md-6 mb-3">
+                <label class="form-label">Course ID</label>
+                <input type="number" class="form-control" name="course_id" [(ngModel)]="fee.course_id" required>
+              </div> -->
+                <!-- <div class="col-md-6 mb-3">
+              <label>Courses</label>
+              <select class="form-select" name="course_id"
+                      [(ngModel)]="feeModel.course_id" required
+                      (change)="onCourseChange($event)" required>
+                <option value="" disabled>Select Course</option>
+                <option *ngFor="let course of filteredCourses" [value]="course.course_id">
+                  {{course.course_name}} (ID: {{course.course_id}})
+                </option>
+              </select>
+            </div> -->
+
+
+              <div class="col-md-6 mb-3">
+              <label>Courses</label>
+              <select class="form-select" name="course_id"
+                      [(ngModel)]="fee.course_id" required>
+                      
+                <option value="" disabled>Courses</option>
+                <option *ngFor="let course of courses" [value]="course.course_id">
+                  {{course.course_name}} (ID: {{course.course_id}})
+                </option>
+              </select>
+            </div>
+
+
+
+
+
+
+               <div class="col-md-6 mb-3">
+              <label>Institute</label>
+              <select class="form-select" name="inst_id"
+                      [(ngModel)]="fee.inst_id"
+                      (change)="onInstituteChange($event)" required>
+                <option value="" disabled>Select Institute</option>
+                <option *ngFor="let inst of institutes" [value]="inst.id">
+                  {{inst.institute_name}} (ID: {{inst.id}})
+                </option>
+              </select>
+            </div>
+             
+
+         
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Admission Category ID</label>
+                <input type="number" class="form-control" name="adm_cat_id" [(ngModel)]="fee.adm_cat_id">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Currency ID</label>
+                <input type="number" class="form-control" name="currency_id" [(ngModel)]="fee.currency_id">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Academic Year ID</label>
+                <input type="number" class="form-control" name="academic_year_id" [(ngModel)]="fee.academic_year_id" required>
+              </div>
+               <div class="col-md-6 mb-3">
+              <label>Campus</label>
+              <select class="form-select" name="campus_id"
+                      [(ngModel)]="fee.campus_id" required>
+                <option value="" disabled>Select Campus</option>
+                <option *ngFor="let campus of campuses" [value]="campus.campus_id">
+                  {{campus.campus_name}} (ID: {{campus.campus_id}})
+                </option>
+              </select>
+            </div>
+
+
+              <div class="col-md-6 mb-3">
+              <label>Society</label>
+              <select class="form-select" name="fsociety_id"
+                      [(ngModel)]="fee.fsociety_id" required>
+                      
+                <option value="" disabled>Society</option>
+                <option *ngFor="let soc of society" [value]="soc.id">
+                  {{soc.society_name}} (ID: {{soc.id}})
+                </option>
+              </select>
+            </div>
+
+
+
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Terms</label>
+                <input type="text" class="form-control" name="terms" [(ngModel)]="fee.terms" required placeholder="Enter term name">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Amount</label>
+                <input type="number" class="form-control" name="amount" [(ngModel)]="fee.amount" required placeholder="Enter amount">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Max Concession</label>
+                <input type="number" class="form-control" name="max_conc" [(ngModel)]="fee.max_conc" placeholder="Enter max concession">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Fee Tax (%)</label>
+                <input type="number" class="form-control" name="feetax" [(ngModel)]="fee.feetax" placeholder="Enter fee tax percentage">
+              </div>
+            </div>
+
+            <div class="text-end mt-3">
+              <button type="submit" class="btn btn-success me-2" [disabled]="feeForm.invalid">
+                {{ editingId ? 'Update' : 'Save' }}
+              </button>
+              <button type="button" class="btn btn-secondary" (click)="onReset()">Clear</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: Table -->
+    <div class="col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-header bg-secondary text-white">
+          Fee Structure List
+        </div>
+        <div class="card-body table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>S.No</th>
+                <th>FeeMaster ID</th>
+                <th>Course ID</th>
+                <th>Terms</th>
+                <th>Amount</th>
+                <th>Tax</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of feeList; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ item.fee_master_id}}</td>
+                <td>{{ item.course_id }}</td>
+                <td>{{ item.terms }}</td>
+                <td>{{ item.amount | currency:'INR' }}</td>
+                <td>{{ item.feetax }}%</td>
+                <td>
+                <button
+  class="btn btn-sm btn-info me-1"
+  (click)="viewFeeStructure(item)"
+  data-bs-toggle="modal"
+  data-bs-target="#viewModal"
+>
+  <i class="material-icons" style="font-size:16px">visibility</i>
+</button>
+                  <button class="btn btn-sm btn-primary me-1" (click)="onEdit(item)">
+                    <i class="material-icons" style="font-size:16px">edit</i>
+                  </button> 
+              
+                  <button class="btn btn-sm btn-danger" (click)="onDelete(item.id)">
+                     <i class="material-icons" style="font-size:16px">delete</i>
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="feeList.length === 0">
+                <td colspan="7" class="text-center text-muted">No records found</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- VIEW MODAL -->
+<div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="viewModalLabel">Fee Structure Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <table class="table table-bordered">
+          <tr>
+            <th>Fee Main Master ID</th>
+            <td>{{ selectedFee?.fee_main_master_id }}</td>
+          </tr>
+          <tr>
+            <th>Fee Master ID</th>
+            <td>{{ selectedFee?.fee_master_id }}</td>
+          </tr>
+          <tr>
+            <th>Course ID</th>
+            <td>{{ selectedFee?.course_id }}</td>
+          </tr>
+          <tr>
+            <th>Institute ID</th>
+            <td>{{ selectedFee?.inst_id }}</td>
+          </tr>
+          <tr>
+            <th>Admission Category ID</th>
+            <td>{{ selectedFee?.adm_cat_id }}</td>
+          </tr>
+          <tr>
+            <th>Currency ID</th>
+            <td>{{ selectedFee?.currency_id }}</td>
+          </tr>
+          <tr>
+            <th>Academic Year ID</th>
+            <td>{{ selectedFee?.academic_year_id }}</td>
+          </tr>
+          <tr>
+            <th>Campus ID</th>
+            <td>{{ selectedFee?.campus_id }}</td>
+          </tr>
+          <tr>
+            <th>Society ID</th>
+            <td>{{ selectedFee?.fsociety_id }}</td>
+          </tr>
+          <tr>
+            <th>Terms</th>
+            <td>{{ selectedFee?.terms }}</td>
+          </tr>
+          <tr>
+            <th>Amount</th>
+            <td>{{ selectedFee?.amount | currency:'INR' }}</td>
+          </tr>
+          <tr>
+            <th>Max Concession</th>
+            <td>{{ selectedFee?.max_conc }}</td>
+          </tr>
+          <tr>
+            <th>Fee Tax (%)</th>
+            <td>{{ selectedFee?.feetax }}%</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

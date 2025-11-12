@@ -1,0 +1,149 @@
+/* ============================
+   GLOBAL WRAPPER
+============================ */
+.wrapper {
+  display: flex;
+  min-height: 100vh;           /* full viewport height */
+  overflow: hidden;            /* prevent double scrolls */
+}
+
+/* ============================
+   SIDEBAR
+============================ */
+.sidebar {
+  width: 220px;
+  height: 100vh;
+  background: linear-gradient(to bottom, #7a8fff, #6a67ce);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow-y: auto;            /* enable scroll when content overflows */
+  overflow-x: hidden;
+  scrollbar-width: thin;       /* for Firefox */
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  z-index: 1000;               /* ensure sidebar stays above content */
+}
+
+/* Custom scrollbar (WebKit browsers) */
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* ============================
+   SIDEBAR HEADER / LOGO
+============================ */
+.sidebar-header h3 {
+  text-align: center;
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  padding: 0 10px;
+}
+
+/* ============================
+   SIDEBAR LINKS
+============================ */
+.sidebar a {
+  display: block;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: white;
+  font-size: 14px;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+
+.sidebar a.active {
+  background: rgba(255, 255, 255, 0.25);
+  border-left: 4px solid white;
+}
+
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ============================
+   SIDEBAR DROPDOWN / SUBMENU
+============================ */
+.dropdown .submenu {
+  background: rgba(255, 255, 255, 0.1);
+  margin-left: 10px;
+}
+
+.dropdown .submenu a {
+  padding: 10px 30px;
+  font-size: 13px;
+}
+
+/* ============================
+   SIDEBAR SECTION TITLES
+============================ */
+.sidebar-section {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  padding-left: 20px;
+}
+
+/* ============================
+   LOGOUT BUTTON
+============================ */
+.logout {
+  margin-top: auto;
+  text-align: center;
+  padding: 10px;
+}
+
+.logout button,
+.logout a {
+  width: 80%;
+  padding: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.logout button:hover,
+.logout a:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================
+   MAIN CONTENT AREA
+============================ */
+.content {
+  flex: 1;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  margin-left: 220px;          /* same width as sidebar */
+  overflow-y: auto;
+  min-height: 100vh;
+}
+
+/* ============================
+   HEADINGS INSIDE CONTENT
+============================ */
+h3 {
+  padding: 20px 0;
+}

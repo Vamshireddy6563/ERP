@@ -1,0 +1,25 @@
+.card {
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+.records-panel {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+h4 {
+  font-weight: 600;
+}
+
+@media (max-width: 991px) {
+  .col-lg-4, .col-lg-8 {
+    flex: 100%;
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,26 @@
+-- (campus master,society master,institute master)
+select sm.society_name,sm.address As society_address,im.institute_name,cm.campus_name,cm.campus_incharge,cm.campus_city,cm.campus_address,cm.campus_phone
+from campusmaster cm
+join  institutemaster im on cm.institute_id=im.institute_id
+join societymaster sm on sm.society_id=cm.society_id;
+
+-- (course master,course main master,institute master)
+select im.institute_name,cmm.course_main_name,cmm.course_duration,cmm.duration_type,cmm.course_mode,cmm.course_type,cm.course_name,cm.course_order,cm.fee_applied
+from coursemaster cm
+join course_main_master cmm on cm.main_course_id=cmm.main_course_id
+join institutemaster im on cm.institute_id=im.institute_id;
+
+-- (fee master,fee main master,society master)
+select fmm.main_fee_name,fm.fee_name,sm.society_name
+from fee_master fm
+join fee_main_master fmm on fm.fee_main_master_id=fmm.fee_main_master_id
+join societymaster sm on fm.feesociety_id=sm.society_id;
+
+-- (fee structure,fee master,coursemaster,campus master,institute master,society master)
+select im.institute_name,cam.campus_name,cm.course_name,fmm.main_fee_name,fm.fee_name
+from fee_structure fs
+join coursemaster cm on fs.course_id=cm.course_id
+join fee_main_master fmm on fmm.fee_main_master_id=fs.fee_main_master_id
+join fee_master fm on fm.fee_master_id=fs.fee_master_id
+join campusmaster cam on cam.campus_id=fs.campus_id
+join institutemaster im on im.institute_id=fs.inst_id;

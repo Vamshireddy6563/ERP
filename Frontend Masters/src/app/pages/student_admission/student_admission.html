@@ -1,0 +1,276 @@
+<h1 class="page-title">
+  <i class="fas fa-user-plus me-2 text-primary"></i> Student Admission Information
+</h1>
+
+<div class="container-fluid">
+  <form #admissionForm="ngForm" (ngSubmit)="saveAdmission(admissionForm)">
+
+    <!-- 🔹 Academic Details -->
+    <div class="card student-card">
+      <div class="card-header section-header">
+        <h5><i class="fas fa-graduation-cap me-2"></i>Academic Details</h5>
+      </div>
+      
+      <div class="card-body">
+        <div class="row g-4">
+          <div class="col-md-3">
+            <label>Academic Year</label>
+            <select class="form-select" [(ngModel)]="admission.year_id" name="year_id" required>
+              <option value="">-- Select Year --</option>
+              <option *ngFor="let y of yearList" [value]="y.year_id">{{ y.year_name }} (ID: {{y.year_id}})</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label>Course</label>
+            <select class="form-select" [(ngModel)]="admission.academic_course_id" name="academic_course_id" required>
+              <option value="">-- Select Course --</option>
+              <option *ngFor="let c of courseList" [value]="c.course_id">{{ c.course_name }} (ID: {{c.course_id}})</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label>Competency Course ID</label>
+            <input type="number" class="form-control" min="0" name="competancy_course_id"
+                   [(ngModel)]="admission.competancy_course_id" placeholder="Enter Competency Course ID" required>
+          </div>
+          <div class="col-md-3">
+            <label>Course Type</label>
+            <select class="form-select" [(ngModel)]="admission.course_type" name="course_type" required>
+              <option value="">-- Select Type --</option>
+              <option value="0">0</option>
+              <option value="1">1</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔹 Institute & Campus -->
+    <div class="card student-card mt-4">
+      <div class="card-header section-header">
+        <h5><i class="fas fa-university me-2"></i>Institute & Campus Details</h5>
+      </div>
+      <div class="card-body">
+        <div class="row g-4">
+          <div class="col-md-3">
+            <label>Institute</label>
+            <select class="form-select" [(ngModel)]="admission.inst_id" name="inst_id" (change)="onInstituteChange($event)">
+              <option value="">-- Select Institute --</option>
+              <option *ngFor="let i of instituteList" [value]="i.id">{{ i.institute_name }} (ID: {{i.id}})</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label>Campus</label>
+            <select class="form-select" [(ngModel)]="admission.campus_id" name="campus_id">
+              <option value="">-- Select Campus --</option>
+              <option *ngFor="let c of filteredCampusList" [value]="c.campus_id">{{ c.campus_name }} (ID: {{c.campus_id}})</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label>School ID</label>
+            <input type="text" class="form-control" [(ngModel)]="admission.school_id" name="school_id" placeholder="Enter School ID" required>
+          </div>
+          <div class="col-md-3">
+            <label>Section</label>
+            <select class="form-select" [(ngModel)]="admission.sec_id" name="sec_id">
+              <option value="">-- Select Section --</option>
+              <option *ngFor="let s of sectionList" [value]="s.section_id">{{ s.section_name }} (ID: {{s.section_id}})</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔹 Student Details -->
+    <div class="card student-card mt-4">
+      <div class="card-header section-header">
+        <h5><i class="fas fa-id-card me-2"></i>Student Details</h5>
+      </div>
+      <div class="card-body">
+        <div class="row g-4">
+          <div class="col-md-3">
+            <label>Roll No</label>
+            <input type="text" class="form-control" [(ngModel)]="admission.roll_no" name="roll_no" placeholder="Enter Roll Number" required>
+          </div>
+          <div class="col-md-3">
+            <label>Hostel</label><br>
+            <input type="checkbox" [(ngModel)]="admission.hostel" name="hostel"> Available
+          </div>
+          <div class="col-md-3">
+            <label>Bus</label><br>
+            <input type="checkbox" [(ngModel)]="admission.bus" name="bus"> Available
+          </div>
+          <div class="col-md-3">
+            <label>Medium</label>
+            <input type="text" class="form-control" [(ngModel)]="admission.medium" name="medium" placeholder="Enter Medium (e.g. English)" required>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔹 Transport & Hostel -->
+    <div class="card student-card mt-4">
+      <div class="card-header section-header">
+        <h5><i class="fas fa-bus me-2"></i>Transport & Hostel Details</h5>
+      </div>
+      <div class="card-body">
+        <div class="row g-4">
+          <div class="col-md-3">
+            <label>Vehicle Route</label>
+            <select class="form-select" [(ngModel)]="admission.vehicle_route_id" name="vehicle_route_id" (change)="onVehicleRouteChange($event)">
+              <option value="">-- Select Vehicle Route --</option>
+              <option *ngFor="let r of vehicleRoutes" [value]="r.id">{{ r.route_name }} (ID: {{r.id}})</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label>Vehicle Stop</label>
+            <select class="form-select" [(ngModel)]="admission.vehicle_stop_id" name="vehicle_stop_id">
+              <option value="">-- Select Vehicle Stop --</option>
+              <option *ngFor="let s of filteredVehicleStops" [value]="s.id">{{ s.from_stop }} - {{ s.to_stop }} (ID: {{s.id}})</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label>Vehicle</label>
+            <select class="form-select" [(ngModel)]="admission.vehicle_id" name="vehicle_id">
+              <option value="">-- Select Vehicle --</option>
+              <option *ngFor="let v of vehicles" [value]="v.id">{{ v.vehicle_no }} (ID: {{v.id}})</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label>Floor</label>
+            <select class="form-select" [(ngModel)]="admission.floor_id" name="floor_id">
+              <option value="">-- Select Floor --</option>
+              <option *ngFor="let f of floorList" [value]="f.id">{{ f.floorcode}} (ID: {{f.id}})</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label>Room</label>
+            <select class="form-select" [(ngModel)]="admission.room_id" name="room_id">
+              <option value="">-- Select Room --</option>
+              <option *ngFor="let r of roomList" [value]="r.id">{{ r.room_name }} (ID: {{r.id}})</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="card student-card mt-4">
+      <div class="card-header section-header">
+        <h5><i class="fas fa-info-circle me-2"></i>Status</h5>
+      </div>
+      <div class="card-body">
+        <div class="row g-4">
+          <div class="col-md-3">
+            <label>User Name</label>
+            <input type="text" class="form-control" [(ngModel)]="admission.user_name" name="user_name" placeholder="Enter Username" required>
+          </div>
+
+
+         <div class="col-md-3">
+            <label>Student ID</label>
+            <select class="form-select" [(ngModel)]="admission.student_id" name="student_id">
+              <option value="">-- Select Student ID --</option>
+              <option *ngFor="let s of studentMasterList" [value]="s.student_id">
+                   {{ s.first_name }} {{ s.surname }} (ID: {{s.student_id}})</option>
+            </select>
+          </div>
+
+
+          <div class="col-md-3">
+            <label>Status</label>
+            <select class="form-select" [(ngModel)]="admission.student_status" name="student_status">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label>SMC Order</label>
+            <input type="number" class="form-control" [(ngModel)]="admission.smc_order" name="smc_order" placeholder="Enter SMC Order">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions text-end mt-4">
+      <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Save</button>
+      <button type="button" class="btn btn-secondary ms-2" (click)="resetForm(admissionForm)">
+        <i class="fas fa-undo me-2"></i>Reset
+      </button>
+    </div>
+  </form>
+
+  <!-- 🔹 Student Admission List -->
+  <div class="card mt-5 student-card">
+    <div class="card-header section-header">
+      <h5><i class="fas fa-list me-2"></i>Student Admission List</h5>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Roll No</th>
+              <th>User Name</th>
+              <th>Medium</th>
+              <th>Course</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let s of admissionList; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ s.roll_no }}</td>
+              <td>{{ s.user_name }}</td>
+              <td>{{ s.medium }}</td>
+              <td>{{ s.academic_course_id }}</td>
+              <td>
+                <span class="badge" [class.bg-success]="s.student_status === 'Active'" [class.bg-danger]="s.student_status === 'Inactive'">
+                  {{ s.student_status }}
+                </span>
+              </td>
+              <td>
+                <button class="btn btn-primary btn-sm" (click)="viewAdmission(s)">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn btn-success btn-sm" (click)="editAdmission(s)">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" (click)="deleteAdmission(s.master_id)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔹 View Modal -->
+  <div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Student Admission Details</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <table class="table table-bordered table-striped">
+            <tbody>
+              <tr><th>Roll No</th><td>{{ selectedAdmission?.roll_no }}</td></tr>
+              <tr><th>User Name</th><td>{{ selectedAdmission?.user_name }}</td></tr>
+              <tr><th>Course</th><td>{{ selectedAdmission?.academic_course_id }}</td></tr>
+              <tr><th>Medium</th><td>{{ selectedAdmission?.medium }}</td></tr>
+              <tr><th>Section</th><td>{{ selectedAdmission?.sec_id }}</td></tr>
+              <tr><th>Vehicle Route</th><td>{{ selectedAdmission?.vehicle_route_id }}</td></tr>
+              <tr><th>Room</th><td>{{ selectedAdmission?.room_id }}</td></tr>
+              <tr><th>Status</th><td>{{ selectedAdmission?.student_status }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

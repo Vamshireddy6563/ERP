@@ -1,0 +1,223 @@
+<h1>Campus Master</h1>
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- ================= FORM SECTION ================= -->
+    <div class="col-md-4">
+      <div class="card p-3">
+        <h4 *ngIf="!edit_campus_info">Add Campus</h4>
+        <h4 *ngIf="edit_campus_info">Edit Campus</h4>
+
+        <!-- ================= ADD FORM ================= -->
+        <form #addForm="ngForm" *ngIf="!edit_campus_info" (ngSubmit)="saveCampus(addForm)">
+          <label class="mt-2">Campus Name</label>
+          <input
+            type="text"
+            placeholder="e.g., Main Campus"
+            [(ngModel)]="campus.campus_name"
+            name="campus_name"
+            class="form-control"
+            required
+          />
+
+          <label class="mt-2">Campus Shortcode</label>
+          <input
+            type="text"
+            placeholder="e.g., MC"
+            [(ngModel)]="campus.campus_shortcode"
+            name="campus_shortcode"
+            class="form-control"
+            required
+          />
+
+          <label class="mt-2">Campus Incharge</label>
+          <input
+            type="text"
+            placeholder="e.g., Dr. Ramesh Kumar"
+            [(ngModel)]="campus.campus_incharge"
+            name="campus_incharge"
+            class="form-control"
+          />
+
+          <label class="mt-2">City</label>
+          <input
+            type="text"
+            placeholder="e.g., Hyderabad"
+            [(ngModel)]="campus.campus_city"
+            name="campus_city"
+            class="form-control"
+            required
+          />
+
+          <label class="mt-2">Address</label>
+          <textarea
+            placeholder="e.g., 123 Main Road, Hyderabad"
+            [(ngModel)]="campus.campus_address"
+            name="campus_address"
+            class="form-control"
+            required
+          ></textarea>
+
+          <label class="mt-2">Phone</label>
+          <input
+            type="text"
+            placeholder="e.g., +91-9876543210"
+            [(ngModel)]="campus.campus_phone"
+            name="campus_phone"
+            class="form-control"
+            required
+          />
+
+          <label class="mt-2">Email</label>
+          <input
+            type="email"
+            placeholder="e.g., maincampus@example.com"
+            [(ngModel)]="campus.campus_email"
+            name="campus_email"
+            class="form-control"
+            required
+          />
+
+          <label class="mt-2">Institute ID</label>
+          <input
+            type="number"
+            placeholder="e.g., 1"
+            [(ngModel)]="campus.inst_id"
+            name="inst_id"
+            class="form-control"
+            required
+          />
+
+          <label class="mt-2">Remarks</label>
+          <textarea
+            placeholder="Notes about the campus..."
+            [(ngModel)]="campus.remarks"
+            name="remarks"
+            class="form-control"
+          ></textarea>
+
+          <button type="submit" class="btn btn-primary mt-3" [disabled]="addForm.invalid">
+            Add
+          </button>
+        </form>
+
+        <!-- ================= EDIT FORM ================= -->
+        <div *ngIf="edit_campus_info">
+          <label class="mt-2">Campus Name</label>
+          <input type="text" [(ngModel)]="edit_campus_info.campus_name" class="form-control" />
+
+          <label class="mt-2">Campus Shortcode</label>
+          <input type="text" [(ngModel)]="edit_campus_info.campus_shortcode" class="form-control" />
+
+          <label class="mt-2">Campus Incharge</label>
+          <input type="text" [(ngModel)]="edit_campus_info.campus_incharge" class="form-control" />
+
+          <label class="mt-2">City</label>
+          <input type="text" [(ngModel)]="edit_campus_info.campus_city" class="form-control" />
+
+          <label class="mt-2">Address</label>
+          <textarea [(ngModel)]="edit_campus_info.campus_address" class="form-control"></textarea>
+
+          <label class="mt-2">Phone</label>
+          <input type="text" [(ngModel)]="edit_campus_info.campus_phone" class="form-control" />
+
+          <label class="mt-2">Email</label>
+          <input type="email" [(ngModel)]="edit_campus_info.campus_email" class="form-control" />
+
+          <label class="mt-2">Institute ID</label>
+          <input type="number" [(ngModel)]="edit_campus_info.inst_id" class="form-control" />
+
+          <label class="mt-2">Remarks</label>
+          <textarea [(ngModel)]="edit_campus_info.remarks" class="form-control"></textarea>
+
+          <button class="btn btn-success mt-3" (click)="updateCampus()">Update</button>
+          <button class="btn btn-secondary mt-3 ms-2" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAMPUS LIST & FILTER ================= -->
+    <div class="col-md-8">
+      <div class="card p-3">
+        <h4>Campus List</h4>
+
+        <!-- FILTERS -->
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label>Search by Name / City</label>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="e.g., Main Campus or Hyderabad"
+              [(ngModel)]="filter.search"
+            />
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-secondary w-100" (click)="resetFilters()">Reset</button>
+          </div>
+        </div>
+
+        <!-- TABLE -->
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th>S No</th>
+              <th>Campus Name</th>
+              <th>Shortcode</th>
+              <th>City</th>
+
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of filteredCampuses(); let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ c.campus_name }}</td>
+              <td>{{ c.campus_shortcode }}</td>
+              <td>{{ c.campus_city }}</td>
+
+              <td>
+                <button class="btn btn-primary btn-sm buttons" (click)="viewCampus(c)" data-bs-toggle="modal" data-bs-target="#viewModal">
+                  <span class="material-icons" style="font-size:16px;">visibility</span>
+                </button>
+                <button class="btn btn-success btn-sm buttons" (click)="editCampus(c)">
+                  <span class="material-icons" style="font-size:16px;">edit</span>
+                </button>
+                <button class="btn btn-danger btn-sm buttons" (click)="deleteCampus(c)">
+                  <span class="material-icons" style="font-size:16px;">delete</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= VIEW MODAL ================= -->
+  <div class="modal fade" id="viewModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Campus Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" *ngIf="selectedCampus as sc">
+          <table class="table table-bordered">
+            <tbody>
+              <tr><th>Name</th><td>{{ sc.campus_name }}</td></tr>
+              <tr><th>Shortcode</th><td>{{ sc.campus_shortcode }}</td></tr>
+              <tr><th>Incharge</th><td>{{ sc.campus_incharge }}</td></tr>
+              <tr><th>City</th><td>{{ sc.campus_city }}</td></tr>
+              <tr><th>Address</th><td>{{ sc.campus_address }}</td></tr>
+              <tr><th>Phone</th><td>{{ sc.campus_phone }}</td></tr>
+              <tr><th>Email</th><td>{{ sc.campus_email }}</td></tr>
+              <tr><th>Institute ID</th><td>{{ sc.inst_id }}</td></tr>
+              <tr><th>Remarks</th><td>{{ sc.remarks }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

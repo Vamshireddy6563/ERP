@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Section Master - ERP School Project</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <div class="row">
+        <!-- Section Master Form -->
+        <div class="col-md-6">
+            <h4 class="mb-4">Section Master Form</h4>
+            <form>
+                <div class="mb-3">
+                    <label for="id" class="form-label">ID</label>
+                    <input type="text" class="form-control" id="id" name="id">
+                </div>
+                <div class="mb-3">
+                    <label for="section_name" class="form-label">Section Name</label>
+                    <input type="text" class="form-control" id="section_name" name="section_name">
+                </div>
+                <div class="mb-3">
+                    <label for="academic_cource_id" class="form-label">Academic Course ID</label>
+                    <input type="text" class="form-control" id="academic_cource_id" name="academic_cource_id">
+                </div>
+                <div class="mb-3">
+                    <label for="camp_cource_id" class="form-label">Camp Course ID</label>
+                    <input type="text" class="form-control" id="camp_cource_id" name="camp_cource_id">
+                </div>
+                <div class="mb-3">
+                    <label for="campus_id" class="form-label">Campus ID</label>
+                    <input type="text" class="form-control" id="campus_id" name="campus_id">
+                </div>
+                <div class="mb-3">
+                    <label for="inst_id" class="form-label">Institute ID</label>
+                    <input type="text" class="form-control" id="inst_id" name="inst_id">
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+        <!-- Section Master Details Table -->
+        <div class="col-md-6">
+            <h4 class="mb-4">Section Master Details</h4>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Section Name</th>
+                        <th>Academic Course ID</th>
+                        <th>Camp Course ID</th>
+                        <th>Campus ID</th>
+                        <th>Institute ID</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Example row, replace with dynamic data as needed -->
+                    <tr>
+                        <td>1</td>
+                        <td>A</td>
+                        <td>101</td>
+                        <td>201</td>
+                        <td>301</td>
+                        <td>401</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>B</td>
+                        <td>102</td>
+                        <td>202</td>
+                        <td>302</td>
+                        <td>402</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

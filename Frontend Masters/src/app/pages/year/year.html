@@ -1,0 +1,344 @@
+<h1>Year Master</h1>
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- ================= FORM SECTION ================= -->
+    <div class="col-md-4">
+      <div class="card p-3">
+        <h4 *ngIf="!edit_year_info">Add Year</h4>
+        <h4 *ngIf="edit_year_info">Edit Year</h4>
+
+    <!-- YADD FORM -->
+    <form #addForm="ngForm" *ngIf="!edit_year_info" (ngSubmit)="saveYear(addForm)">
+
+        <!-- ADD FORM YEAR TYPE -->
+            <label class="mt-2">Year Type</label>
+            <select
+              class="form-select"
+              [(ngModel)]="year.year_type"
+              name="year_type"
+              #year_type="ngModel"
+              required>
+              <option value="" disabled>Select an option</option>
+              <option value="0">Academic</option>
+              <option value="1">Financial</option>
+            </select>
+            <div class="text-danger">
+              <span *ngIf="year_type.invalid && (year_type.dirty || addForm.submitted)">
+                This is Required
+              </span>
+            </div>
+
+          <!-- Year Name -->
+          <label class="mt-2">Year Name</label>
+          <input
+            type="text"
+            placeholder="e.g., 2025-2026"
+            class="form-control"
+            [(ngModel)]="year.year_name"
+            name="year_name"
+            #year_name="ngModel"
+            required
+          />
+          <div class="text-danger">
+            <span *ngIf="year_name.invalid && (year_name.dirty || addForm.submitted)">
+              This is Required
+            </span>
+          </div>
+
+
+          <!-- Year Start -->
+          <label class="mt-3">Year Start</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="year.year_start"
+            name="year_start"
+            #year_start="ngModel"
+            required
+          />
+          <div class="text-danger">
+            <span *ngIf="year_start.invalid && (year_start.dirty || addForm.submitted)">
+              This is Required
+            </span>
+          </div>
+
+          <!-- Year End -->
+          <label class="mt-3">Year End</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="year.year_end"
+            name="year_end"
+            #year_end="ngModel"
+            required
+          />
+          <div class="text-danger">
+            <span *ngIf="year_end.invalid && (year_end.dirty || addForm.submitted)">
+              This is Required
+            </span>
+          </div>
+
+          <!-- Student Year -->
+          <label class="mt-3">Student Year</label>
+          <input
+            type="text"
+            placeholder="e.g., 25-26"
+            class="form-control"
+            [(ngModel)]="year.student_year"
+            name="student_year"
+            #student_year="ngModel"
+            required
+          />
+          <div class="text-danger">
+            <span *ngIf="student_year.invalid && (student_year.dirty || addForm.submitted)">
+              This is Required
+            </span>
+          </div>
+
+<!-- ADD FORM CURRENT YEAR -->
+          <label class="mt-3">Current Year</label>
+          <input
+            type="number"
+            min="0"
+            max="1"
+            placeholder="1 = current/active, 0 = inactive"
+            class="form-control"
+            [(ngModel)]="year.current_year"
+            name="current_year"
+            #current_year="ngModel"
+            required
+          />
+          <div class="text-danger">
+            <span *ngIf="current_year.invalid && (current_year.dirty || addForm.submitted)">
+              This is Required
+            </span>
+          </div>
+
+          <!-- Year Code -->
+          <label class="mt-3">Year Code</label>
+          <input
+            type="text"
+            maxlength="5"
+            placeholder="e.g., 25 or FY25"
+            class="form-control"
+            [(ngModel)]="year.year_code"
+            name="year_code"
+            #year_code="ngModel"
+            required
+          />
+          <div class="text-danger">
+            <span *ngIf="year_code.invalid && (year_code.dirty || addForm.submitted)">
+              This is Required
+            </span>
+          </div>
+
+          <button type="submit" class="btn btn-primary mt-3" [disabled]="addForm.invalid">
+            Add
+          </button>
+        </form>
+
+
+        
+<!-- [ YEAR MASTER - EDIT FORM ] -->
+
+<!-- EDIT FORM - YEAR TYPE --> 
+        <div *ngIf="edit_year_info">
+        <label class="mt-2">Year Type</label>
+        <select
+              class="form-select"
+              [(ngModel)]="year.year_type"
+              name="year_type"
+              #year_type="ngModel"
+              required>
+              <option value="" disabled>Select an option</option>
+              <option value="0">Academic</option>
+              <option value="1">Financial</option>
+            </select>
+
+    <!-- EDIT FORM - YEAR TYPE --> 
+        <label class="mt-3">Year Name</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="edit_year_info.year_name"
+        />
+
+
+    <!-- EDIT FORM - YEAR START --> 
+        <label class="mt-3">Year Start</label>
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="edit_year_info.year_start"
+        />
+
+          
+    <!-- EDIT FORM - YEAR END --> 
+          <label class="mt-3">Year End</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="edit_year_info.year_end"
+          />
+
+          <label class="mt-3">Student Year</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="edit_year_info.student_year"
+          />
+
+    <!-- EDIT FORM CURRENT YEAR --> 
+        <label class="mt-3">Current Year</label>
+        <input
+          type="number"
+          min="0"
+          max="1"
+          placeholder="1 = current/active, 0 = inactive"
+          class="form-control"
+          [(ngModel)]="edit_year_info.current_year"
+          name="edit_current_year"
+          #edit_current_year="ngModel"
+          required
+        />
+        <div class="text-danger">
+        <span *ngIf="edit_current_year.invalid && (edit_current_year.dirty)">
+          This is Required
+        </span>
+        </div>
+
+
+    <!-- EDIT FORM CURRENT YEAR --> 
+        <label class="mt-3">Year Code</label>
+        <input
+          type="text"
+          maxlength="5"
+          class="form-control"
+          [(ngModel)]="edit_year_info.year_code"
+        />
+
+          <button class="btn btn-success mt-3" (click)="updateYear()">Update</button>
+          <button class="btn btn-secondary mt-3 ms-2" (click)="cancelEdit()">Cancel</button>
+
+
+    </div>
+    </div>
+    </div>  
+
+
+<!-- LIST SECTION -->
+
+
+
+    <div class="col-md-8">
+      <div class="card p-3">
+        <h4>Year List</h4>
+
+        <!-- FILTERS -->
+        <div class="row mb-3">
+          <div class="col-md-3">
+            <label>Filter by Year Type</label>
+            <select class="form-select" [(ngModel)]="filter.year_type">
+              <option value="">All</option>
+              <option value="0">Academic</option>
+              <option value="1">Financial</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label>Filter by Current Year</label>
+            <select class="form-select" [(ngModel)]="filter.current_year">
+              <option value="">All</option>
+              <option value="1">1</option>
+              <option value="0">0</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label>Search by Name / Code</label>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="e.g., 2025-2026 or FY25"
+              [(ngModel)]="filter.search"
+            />
+          </div>
+
+          <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-secondary w-100" (click)="resetFilters()">Reset</button>
+          </div>
+        </div>
+
+        <!-- TABLE -->
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th>S No</th>
+              <th>Year Type</th>
+              <th>Year Name</th>
+              <th>Year Code</th>
+              <th>Current Year</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let y of filteredYears(); let i = index">
+              <td>{{ i + 1 }}</td>
+              <td [style.color]="y.year_type == 0 ? 'green' : 'blue'">
+                {{ y.year_type == 0 ? 'Academic' : 'Financial' }}
+              </td>
+              <td>{{ y.year_name }}</td>
+              <td>{{ y.year_code }}</td>
+              <td>{{ y.current_year }}</td>
+
+              <td>
+                <button
+                  class="btn btn-primary btn-sm"
+                  data-bs-toggle="modal"
+                  data-bs-target="#viewModal"
+                  (click)="viewYear(y)">
+                  <span class="material-icons" style="font-size:16px;">visibility</span>
+                </button>
+
+                <button class="btn btn-success btn-sm" (click)="editYear(y)">
+                  <span class="material-icons" style="font-size:16px;">edit</span>
+                </button>
+
+                <button class="btn btn-danger btn-sm" (click)="deleteYear(y)">
+                  <span class="material-icons" style="font-size:16px;">delete</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW MODAL -->
+  <div class="modal fade" id="viewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Year Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body" *ngIf="selectedYear as sy">
+          <table class="table table-bordered table-striped">
+            <tbody>
+              <tr><th>Year Type</th><td>{{ sy.year_type == 0 ? 'Academic' : 'Financial' }}</td></tr>
+              <tr><th>Year Name</th><td>{{ sy.year_name }}</td></tr>
+              <tr><th>Year Start</th><td>{{ sy.year_start | date:'yyyy-MM-dd' }}</td></tr>
+              <tr><th>Year End</th><td>{{ sy.year_end | date:'yyyy-MM-dd' }}</td></tr>
+              <tr><th>Student Year</th><td>{{ sy.student_year }}</td></tr>
+              <tr><th>Current Year</th><td>{{ sy.current_year }}</td></tr>
+              <tr><th>Year Code</th><td>{{ sy.year_code }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

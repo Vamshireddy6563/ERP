@@ -1,0 +1,25 @@
+/* ===== Card Styling ===== */
+.card {
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Action Buttons ===== */
+.buttons {
+  margin-right: 5px;
+}
+
+/* ===== Table Styling ===== */
+.table th,
+.table td {
+  vertical-align: middle;
+}
+
+.table td {
+  text-align: center;
+}
+
+/* ===== Input Fields ===== */
+input[type="text"] {
+  font-size: 14px;
+}

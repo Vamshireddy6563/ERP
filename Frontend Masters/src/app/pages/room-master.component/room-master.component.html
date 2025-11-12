@@ -1,0 +1,153 @@
+<div class="container-fluid mt-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="text-primary">Room Master</h3>
+  </div>
+
+  <div class="row g-3">
+    <!-- LEFT: Form -->
+    <div class="col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          {{ isEditing ? 'Edit Room' : 'Add Room' }}
+        </div>
+        <div class="card-body">
+          <form>
+            <div class="mb-2">
+              <label>Room Name</label>
+              <input type="text" class="form-control" [(ngModel)]="room.room_name" name="room_name" placeholder="Enter Room Name" />
+            </div>
+
+            <div class="mb-2">
+              <label>Room No</label>
+              <input type="text" class="form-control" [(ngModel)]="room.room_no" name="room_no" placeholder="Enter Room No" />
+            </div>
+
+            <div class="mb-3">
+              <label>Hostel</label>
+              <select class="form-select" name="hostel_id" [(ngModel)]="room.hostel_id" >
+                <option value="" disabled selected>Select Hostel</option>
+                <option *ngFor="let h of hostels" [value]="h.hostel_id">
+                  {{ h.hostel_name }} (ID: {{ h.hostel_id }})
+                </option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label>Floor</label>
+              <select class="form-select" name="floor_id" [(ngModel)]="room.floor_id" >
+                <option value="" disabled selected>Select Floor</option>
+                <option *ngFor="let f of floors" [value]="f.id">
+                  {{ f.floorname }} (ID: {{ f.id }})
+                </option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label>Campus</label>
+              <select class="form-select" name="campus_id" [(ngModel)]="room.campus_id" >
+                <option value="" disabled selected>Select Campus</option>
+                <option *ngFor="let c of campuses" [value]="c.campus_id">
+                  {{ c.campus_name }} (ID: {{ c.campus_id }})
+                </option>
+              </select>
+            </div>
+
+            <div class="mb-2">
+              <label>Student Code</label>
+              <input type="text" class="form-control" [(ngModel)]="room.student_code" name="student_code" placeholder="Enter Student Code" />
+            </div>
+
+            <div class="mb-2">
+              <label>Student Info</label>
+              <textarea class="form-control" [(ngModel)]="room.student_info" name="student_info" rows="3" placeholder="Enter Student Info"></textarea>
+            </div>
+
+            <div class="text-end mt-3">
+              <button class="btn btn-success me-2" type="button" (click)="saveRoom()">
+                {{ isEditing ? 'Update' : 'Save' }}
+              </button>
+              <button class="btn btn-secondary" type="button" (click)="resetForm()">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Table -->
+    <div class="col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">Room List</div>
+        <div class="card-body table-responsive">
+          <table class="table table-bordered table-striped align-middle">
+            <thead>
+              <tr>
+                <th>S NO</th>
+                <th>Room Name</th>
+                <th>Room No</th>
+                <th>Floor</th>
+                <th>Hostel</th>
+                <th>Campus</th>
+                <th>Student Code</th>
+                <th>Student Info</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let r of rooms; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ r.room_name }}</td>
+                <td>{{ r.room_no }}</td>
+                <td>{{ r.floor_id }}</td>
+                <td>{{ r.hostel_id }}</td>
+                <td>{{ r.campus_id }}</td>
+                <td>{{ r.student_code || '-' }}</td>
+                <td>{{ r.student_info || '-' }}</td>
+                <td style="white-space:nowrap;">
+                  <button class="btn btn-sm btn-info me-1" data-bs-toggle="modal" data-bs-target="#viewModal" (click)="viewRoom(r)">
+                    View
+                  </button>
+                  <button class="btn btn-sm btn-primary me-1" (click)="editRoom(r)">
+                    Edit
+                  </button>
+                  <button class="btn btn-sm btn-danger" (click)="deleteRoom(r.room_id)">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+
+              <tr *ngIf="rooms.length === 0">
+                <td colspan="9" class="text-center text-muted">No records found</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW Modal -->
+<div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="viewModalLabel">Room Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered">
+          <tr><th>Room Name</th><td>{{ selectedRoom?.room_name }}</td></tr>
+          <tr><th>Room No</th><td>{{ selectedRoom?.room_no }}</td></tr>
+          <tr><th>Floor</th><td>{{ selectedRoom?.floor_id  }}</td></tr>
+          <tr><th>Hostel</th><td>{{selectedRoom?.hostel_id  }}</td></tr>
+          <tr><th>Campus</th><td>{{selectedRoom?.campus_id  }}</td></tr>
+          <tr><th>Student Code</th><td>{{ selectedRoom?.student_code || '-' }}</td></tr>
+          <tr><th>Student Info</th><td>{{ selectedRoom?.student_info || '-' }}</td></tr>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+h3 {
+  font-weight: bold;
+  color: #333;
+}
+
+.table thead {
+  background: #4338ca;
+  color: white;
+}
+
+.table th,
+.table td {
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 5px 10px;
+}
+
+.modal-title {
+  font-weight: bold;
+}
+
+.modal-footer .btn {
+  min-width: 120px;
+}

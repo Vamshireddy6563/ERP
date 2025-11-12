@@ -1,0 +1,158 @@
+<h1>Fee Main Master</h1>
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- ================= FORM SECTION ================= -->
+    <div class="col-md-4">
+      <div class="card p-3">
+        <h4 *ngIf="!edit_info">Add Fee Main</h4>
+        <h4 *ngIf="edit_info">Edit Fee Main</h4>
+
+        <!-- ADD FORM -->
+        <form #addForm="ngForm" *ngIf="!edit_info" (ngSubmit)="saveFeeMain(addForm)">
+          <label>Main Fee Name</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="fee.main_fee_name"
+            name="main_fee_name"
+            required
+          />
+
+          <label class="mt-3">Fee Code</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="fee.fee_code"
+            name="fee_code"
+            required
+          />
+
+          <label class="mt-3">One-Time Fee</label>
+          <select class="form-select" [(ngModel)]="fee.one_time_fee" name="one_time_fee">
+            <option [ngValue]="false">No</option>
+            <option [ngValue]="true">Yes</option>
+          </select>
+
+          <label class="mt-3">Partial Fee Allowed</label>
+          <select class="form-select" [(ngModel)]="fee.partial_fee_allowed" name="partial_fee_allowed">
+            <option [ngValue]="false">No</option>
+            <option [ngValue]="true">Yes</option>
+          </select>
+
+          <label class="mt-3">Transferable</label>
+          <select class="form-select" [(ngModel)]="fee.transferable" name="transferable">
+            <option [ngValue]="false">No</option>
+            <option [ngValue]="true">Yes</option>
+          </select>
+
+          <button type="submit" class="btn btn-primary mt-3 w-100">Add</button>
+        </form>
+
+        <!-- EDIT FORM -->
+        <div *ngIf="edit_info">
+          <label>Main Fee Name</label>
+          <input type="text" class="form-control" [(ngModel)]="edit_info.main_fee_name" />
+
+          <label class="mt-3">Fee Code</label>
+          <input type="text" class="form-control" [(ngModel)]="edit_info.fee_code" />
+
+          <label class="mt-3">One-Time Fee</label>
+          <select class="form-select" [(ngModel)]="edit_info.one_time_fee">
+            <option [ngValue]="false">No</option>
+            <option [ngValue]="true">Yes</option>
+          </select>
+
+          <label class="mt-3">Partial Fee Allowed</label>
+          <select class="form-select" [(ngModel)]="edit_info.partial_fee_allowed">
+            <option [ngValue]="false">No</option>
+            <option [ngValue]="true">Yes</option>
+          </select>
+
+          <label class="mt-3">Transferable</label>
+          <select class="form-select" [(ngModel)]="edit_info.transferable">
+            <option [ngValue]="false">No</option>
+            <option [ngValue]="true">Yes</option>
+          </select>
+
+          <button class="btn btn-success mt-3 w-100" (click)="updateFeeMain()">Update</button>
+<button class="btn btn-secondary mt-2 w-100" (click)="cancelEdit()">Cancel</button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= LIST SECTION ================= -->
+    <div class="col-md-8">
+      <div class="card p-3">
+        <h4>Fee Main List</h4>
+
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <input type="text" class="form-control" [(ngModel)]="filter.search" placeholder="Search by Name / Code" />
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-secondary w-100" (click)="resetFilters()">Reset</button>
+          </div>
+        </div>
+
+        <table class="table table-bordered table-striped text-center">
+          <thead>
+            <tr>
+              <th>S No</th>
+              <th>Main Fee Name (with ID)</th>
+              <th>Fee Code</th>
+              <th>One-Time</th>
+              <th>Partial</th>
+              <th>Transferable</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let f of filteredFees(); let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ f.main_fee_name }} (ID: {{ f.fee_main_master_id }})</td>
+              <td>{{ f.fee_code }}</td>
+              <td>{{ f.one_time_fee ? 'Yes' : 'No' }}</td>
+              <td>{{ f.partial_fee_allowed ? 'Yes' : 'No' }}</td>
+              <td>{{ f.transferable ? 'Yes' : 'No' }}</td>
+              <td>
+                <button class="btn btn-primary btn-sm me-1" (click)="viewFeeMain(f)" data-bs-toggle="modal" data-bs-target="#viewFeeModal">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn btn-success btn-sm me-1" (click)="editFeeMain(f)">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" (click)="deleteFeeMain(f)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW MODAL -->
+  <div class="modal fade" id="viewFeeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Fee Main Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" *ngIf="selectedFee as sf">
+          <table class="table table-bordered">
+            <tr><th>Main Fee Name</th><td>{{ sf.main_fee_name }}</td></tr>
+            <tr><th>Fee Code</th><td>{{ sf.fee_code }}</td></tr>
+            <tr><th>One-Time Fee</th><td>{{ sf.one_time_fee ? 'Yes' : 'No' }}</td></tr>
+            <tr><th>Partial Fee Allowed</th><td>{{ sf.partial_fee_allowed ? 'Yes' : 'No' }}</td></tr>
+            <tr><th>Transferable</th><td>{{ sf.transferable ? 'Yes' : 'No' }}</td></tr>
+            <tr><th>ID</th><td>{{ sf.fee_main_master_id }}</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

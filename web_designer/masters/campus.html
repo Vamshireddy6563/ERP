@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Master - ERP School Project</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <div class="row">
+        <!-- Campus Master Form -->
+        <div class="col-md-6">
+            <div class="form-section">
+                <h2>campus Master</h2>
+            <form>
+                <div class="mb-3">
+                    <label for="id" class="form-label">ID</label>
+                    <input type="text" class="form-control" id="id" name="id">
+                </div>
+                <div class="mb-3">
+                    <label for="campus_name" class="form-label">Campus Name</label>
+                    <input type="text" class="form-control" id="campus_name" name="campus_name">
+                </div>
+                <div class="mb-3">
+                    <label for="campus_shortcode" class="form-label">Campus Shortcode</label>
+                    <input type="text" class="form-control" id="campus_shortcode" name="campus_shortcode">
+                </div>
+                <div class="mb-3">
+                    <label for="campus_incharge" class="form-label">Campus Incharge</label>
+                    <input type="text" class="form-control" id="campus_incharge" name="campus_incharge">
+                </div>
+                <div class="mb-3">
+                    <label for="campus_city" class="form-label">Campus City</label>
+                    <input type="text" class="form-control" id="campus_city" name="campus_city">
+                </div>
+                <div class="mb-3">
+                    <label for="campus_address" class="form-label">Campus Address</label>
+                    <input type="text" class="form-control" id="campus_address" name="campus_address">
+                </div>
+                <div class="mb-3">
+                    <label for="campus_phone" class="form-label">Campus Phone</label>
+                    <input type="text" class="form-control" id="campus_phone" name="campus_phone">
+                </div>
+                <div class="mb-3">
+                    <label for="campus_email" class="form-label">Campus Email</label>
+                    <input type="email" class="form-control" id="campus_email" name="campus_email">
+                </div>
+                <div class="mb-3">
+                    <label for="inst_id" class="form-label">Institute ID</label>
+                    <input type="text" class="form-control" id="inst_id" name="inst_id">
+                </div>
+                <div class="mb-3">
+                    <label for="remarks" class="form-label">Remarks</label>
+                    <textarea class="form-control" id="remarks" name="remarks"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="created_at" class="form-label">Created At</label>
+                    <input type="datetime-local" class="form-control" id="created_at" name="created_at">
+                </div>
+                <div class="mb-3">
+                    <label for="updated_at" class="form-label">Updated At</label>
+                    <input type="datetime-local" class="form-control" id="updated_at" name="updated_at">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Campus</button>
+            </form>
+            </div>
+        </div>
+        <!-- Campus Master Details Table -->
+        <div class="col-md-6">
+            <h5 class="mb-3">Campus Master Details</h5>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Campus Name</th>
+                        <th>Shortcode</th>
+                        <th>Incharge</th>
+                        <th>City</th>
+                        <th>Address</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Inst ID</th>
+                        <th>Remarks</th>
+                        <th>Created At</th>
+                        <th>Updated At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Example row, replace with dynamic data as needed -->
+                    <tr>
+                        <td>1</td>
+                        <td>Main Campus</td>
+                        <td>MC</td>
+                        <td>Nandhu</td>
+                        <td>Delhi</td>
+                        <td>123 Main St</td>
+                        <td>1234567890</td>
+                        <td>main@school.edu</td>
+                        <td>INST001</td>
+                        <td>Central campus</td>
+                        <td>2024-06-01 09:00</td>
+                        <td>2024-06-10 10:00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Bootstrap JS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
