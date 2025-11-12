@@ -164,3 +164,7 @@ build/
 
 # Environment files
 .env
+.env
+*.env
+secrets.json
+3rd_party_APIs/*.py
