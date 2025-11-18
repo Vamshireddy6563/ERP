@@ -1,0 +1,285 @@
+[33mcommit 5f59355c7be5e3ebaf46db18bec1020e27eaf0a1[m
+Author: Vamshireddy6563 <charagondavamshidharreddy27@gmail.com>
+Date:   Wed Nov 12 14:31:40 2025 +0530
+
+    Erp project
+
+.gitignore
+3rd_party_APIs/twilio_api.py
+3rd_party_APIs/weather_api.py
+Database/join_queries
+FastAPIs/.gitkeep
+FastAPIs/app/__init__.py
+FastAPIs/app/config.py
+FastAPIs/app/controllers/academic_to_comp_map_controller.py
+FastAPIs/app/controllers/campus_controller.py
+FastAPIs/app/controllers/course_controller.py
+FastAPIs/app/controllers/course_main_controller.py
+FastAPIs/app/controllers/fee_main_master_controller.py
+FastAPIs/app/controllers/fee_master_controller.py
+FastAPIs/app/controllers/fee_structure_controller.py
+FastAPIs/app/controllers/floor_master_controller.py
+FastAPIs/app/controllers/hostel_controller.py
+FastAPIs/app/controllers/institute_controller.py
+FastAPIs/app/controllers/item_group_controller.py
+FastAPIs/app/controllers/item_master_controller.py
+FastAPIs/app/controllers/room_master_controller.py
+FastAPIs/app/controllers/section_controller.py
+FastAPIs/app/controllers/society_controller.py
+FastAPIs/app/controllers/student_admission_controller.py
+FastAPIs/app/controllers/student_fee_details_controller.py
+FastAPIs/app/controllers/student_personal_info_controller.py
+FastAPIs/app/controllers/subject_controller.py
+FastAPIs/app/controllers/user_controller.py
+FastAPIs/app/controllers/user_role_controller.py
+FastAPIs/app/controllers/vehicle_master_controller.py
+FastAPIs/app/controllers/vehicle_route_controller.py
+FastAPIs/app/controllers/vehicle_stops_controller.py
+FastAPIs/app/controllers/year_controller.py
+FastAPIs/app/database.py
+FastAPIs/app/main.py
+FastAPIs/app/models/academic_to_comp_map_model.py
+FastAPIs/app/models/campus_model.py
+FastAPIs/app/models/course_main_model.py
+FastAPIs/app/models/course_model.py
+FastAPIs/app/models/fee_main_master_model.py
+FastAPIs/app/models/fee_master_model.py
+FastAPIs/app/models/fee_structure_model.py
+FastAPIs/app/models/floor_master_model.py
+FastAPIs/app/models/hostel_model.py
+FastAPIs/app/models/institute_model.py
+FastAPIs/app/models/item_group_model.py
+FastAPIs/app/models/item_master_model.py
+FastAPIs/app/models/room_master_model.py
+FastAPIs/app/models/section_model.py
+FastAPIs/app/models/society_model.py
+FastAPIs/app/models/student_admission_model.py
+FastAPIs/app/models/student_fee_details_model.py
+FastAPIs/app/models/student_personal_info_model.py
+FastAPIs/app/models/subject_model.py
+FastAPIs/app/models/user_model.py
+FastAPIs/app/models/user_roles_model.py
+FastAPIs/app/models/vehicle_master_model.py
+FastAPIs/app/models/vehicle_route_model.py
+FastAPIs/app/models/vehicle_stops_model.py
+FastAPIs/app/models/year_model.py
+FastAPIs/app/routes/academic_to_comp_map_router.py
+FastAPIs/app/routes/campus_router.py
+FastAPIs/app/routes/course_main_router.py
+FastAPIs/app/routes/course_router.py
+FastAPIs/app/routes/fee_main_master_router.py
+FastAPIs/app/routes/fee_master_router.py
+FastAPIs/app/routes/fee_structure_router.py
+FastAPIs/app/routes/floor_master_router.py
+FastAPIs/app/routes/hostel_router.py
+FastAPIs/app/routes/institute_router.py
+FastAPIs/app/routes/item_group_router.py
+FastAPIs/app/routes/item_master_router.py
+FastAPIs/app/routes/room_master_router.py
+FastAPIs/app/routes/section_router.py
+FastAPIs/app/routes/society_router.py
+FastAPIs/app/routes/student_admission_router.py
+FastAPIs/app/routes/student_fee_details_router.py
+FastAPIs/app/routes/student_personal_info_router.py
+FastAPIs/app/routes/subject_router.py
+FastAPIs/app/routes/user_role_router.py
+FastAPIs/app/routes/user_router.py
+FastAPIs/app/routes/vehicle_master_router.py
+FastAPIs/app/routes/vehicle_route_router.py
+FastAPIs/app/routes/vehicle_stops_router.py
+FastAPIs/app/routes/year_router.py
+FastAPIs/app/schemas/academic_to_comp_map_schema.py
+FastAPIs/app/schemas/campus_schema.py
+FastAPIs/app/schemas/course_main_schema.py
+FastAPIs/app/schemas/course_schema.py
+FastAPIs/app/schemas/fee_main_master_schema.py
+FastAPIs/app/schemas/fee_master_schema.py
+FastAPIs/app/schemas/fee_structure_schema.py
+FastAPIs/app/schemas/floor_master_schema.py
+FastAPIs/app/schemas/hostel_schema.py
+FastAPIs/app/schemas/institute_schema.py
+FastAPIs/app/schemas/item_group_schema.py
+FastAPIs/app/schemas/item_master_schema.py
+FastAPIs/app/schemas/room_master_schema.py
+FastAPIs/app/schemas/section_schema.py
+FastAPIs/app/schemas/society_schema.py
+FastAPIs/app/schemas/student_admission_schema.py
+FastAPIs/app/schemas/student_fee_details_schema.py
+FastAPIs/app/schemas/student_personal_info_schema.py
+FastAPIs/app/schemas/subject_schema.py
+FastAPIs/app/schemas/user_role_schema.py
+FastAPIs/app/schemas/user_schema.py
+FastAPIs/app/schemas/vehicle_master_schema.py
+FastAPIs/app/schemas/vehicle_route_schema.py
+FastAPIs/app/schemas/vehicle_stops_schema.py
+FastAPIs/app/schemas/year_schema.py
+Frontend Masters/README.md
+Frontend Masters/angular.json
+Frontend Masters/package-lock.json
+Frontend Masters/package.json
+Frontend Masters/public/favicon.ico
+Frontend Masters/src/app/app.config.ts
+Frontend Masters/src/app/app.css
+Frontend Masters/src/app/app.html
+Frontend Masters/src/app/app.routes.ts
+Frontend Masters/src/app/app.spec.ts
+Frontend Masters/src/app/app.ts
+Frontend Masters/src/app/model/Employee.model.ts
+Frontend Masters/src/app/model/Feestructure.model.ts
+Frontend Masters/src/app/model/fee.model.ts
+Frontend Masters/src/app/model/feemain.model.ts
+Frontend Masters/src/app/model/hostel.model.ts
+Frontend Masters/src/app/model/leave.model.ts
+Frontend Masters/src/app/model/room.model.ts
+Frontend Masters/src/app/model/society.model.ts
+Frontend Masters/src/app/model/student.model.ts
+Frontend Masters/src/app/model/userModel.ts
+Frontend Masters/src/app/model/vehicle.model.ts
+Frontend Masters/src/app/model/vehicleroutemaster.model.ts
+Frontend Masters/src/app/model/vehiclestop.model.ts
+Frontend Masters/src/app/model/year.model.ts
+Frontend Masters/src/app/pages/campus/campus.component.ts
+Frontend Masters/src/app/pages/campus/campus.css
+Frontend Masters/src/app/pages/campus/campus.html
+Frontend Masters/src/app/pages/campus/campus.spec.ts
+Frontend Masters/src/app/pages/coursemainmaster/course-main-master.css
+Frontend Masters/src/app/pages/coursemainmaster/course-main-master.html
+Frontend Masters/src/app/pages/coursemainmaster/course-main-master.ts
+Frontend Masters/src/app/pages/coursemaster/course-master.css
+Frontend Masters/src/app/pages/coursemaster/course-master.html
+Frontend Masters/src/app/pages/coursemaster/course-master.ts
+Frontend Masters/src/app/pages/dashboard/dashboard.css
+Frontend Masters/src/app/pages/dashboard/dashboard.html
+Frontend Masters/src/app/pages/dashboard/dashboard.spec.ts
+Frontend Masters/src/app/pages/dashboard/dashboard.ts
+Frontend Masters/src/app/pages/employee/employee.css
+Frontend Masters/src/app/pages/employee/employee.html
+Frontend Masters/src/app/pages/employee/employee.spec.ts
+Frontend Masters/src/app/pages/employee/employee.ts
+Frontend Masters/src/app/pages/fee/fee.css
+Frontend Masters/src/app/pages/fee/fee.html
+Frontend Masters/src/app/pages/fee/fee.ts
+Frontend Masters/src/app/pages/feemainmaster/feemainmaster.css
+Frontend Masters/src/app/pages/feemainmaster/feemainmaster.html
+Frontend Masters/src/app/pages/feemainmaster/feemainmaster.spec.ts
+Frontend Masters/src/app/pages/feemainmaster/feemainmaster.ts
+Frontend Masters/src/app/pages/feestructure/feestructure.css
+Frontend Masters/src/app/pages/feestructure/feestructure.html
+Frontend Masters/src/app/pages/feestructure/feestructure.spec.ts
+Frontend Masters/src/app/pages/feestructure/feestructure.ts
+Frontend Masters/src/app/pages/floormaster/floormaster.cs
+Frontend Masters/src/app/pages/floormaster/floormaster.html
+Frontend Masters/src/app/pages/floormaster/floormaster.ts
+Frontend Masters/src/app/pages/hostel/hostel.css
+Frontend Masters/src/app/pages/hostel/hostel.html
+Frontend Masters/src/app/pages/hostel/hostel.ts
+Frontend Masters/src/app/pages/institute/institute.css
+Frontend Masters/src/app/pages/institute/institute.html
+Frontend Masters/src/app/pages/institute/institute.ts
+Frontend Masters/src/app/pages/layout/layout.css
+Frontend Masters/src/app/pages/layout/layout.html
+Frontend Masters/src/app/pages/layout/layout.spec.ts
+Frontend Masters/src/app/pages/layout/layout.ts
+Frontend Masters/src/app/pages/leave/leave.css
+Frontend Masters/src/app/pages/leave/leave.html
+Frontend Masters/src/app/pages/leave/leave.spec.ts
+Frontend Masters/src/app/pages/leave/leave.ts
+Frontend Masters/src/app/pages/login/login.css
+Frontend Masters/src/app/pages/login/login.html
+Frontend Masters/src/app/pages/login/login.spec.ts
+Frontend Masters/src/app/pages/login/login.ts
+Frontend Masters/src/app/pages/reports/reports.css
+Frontend Masters/src/app/pages/reports/reports.html
+Frontend Masters/src/app/pages/reports/reports.spec.ts
+Frontend Masters/src/app/pages/reports/reports.ts
+Frontend Masters/src/app/pages/room-master.component/room-master.component.css
+Frontend Masters/src/app/pages/room-master.component/room-master.component.html
+Frontend Masters/src/app/pages/room-master.component/room-master.component.spec.ts
+Frontend Masters/src/app/pages/room-master.component/room-master.component.ts
+Frontend Masters/src/app/pages/sectionmaster/section-master.css
+Frontend Masters/src/app/pages/sectionmaster/section-master.html
+Frontend Masters/src/app/pages/sectionmaster/section-master.ts
+Frontend Masters/src/app/pages/settings/settings.css
+Frontend Masters/src/app/pages/settings/settings.html
+Frontend Masters/src/app/pages/settings/settings.spec.ts
+Frontend Masters/src/app/pages/settings/settings.ts
+Frontend Masters/src/app/pages/society/society.css
+Frontend Masters/src/app/pages/society/society.html
+Frontend Masters/src/app/pages/society/society.ts
+Frontend Masters/src/app/pages/student-fee/student-fee-master.component.ts
+Frontend Masters/src/app/pages/student-fee/student-fee-master.css
+Frontend Masters/src/app/pages/student-fee/student-fee-master.html
+Frontend Masters/src/app/pages/student_admission/student_admission.css
+Frontend Masters/src/app/pages/student_admission/student_admission.html
+Frontend Masters/src/app/pages/student_admission/student_admission.ts
+Frontend Masters/src/app/pages/studentinfo/studentinfo.css
+Frontend Masters/src/app/pages/studentinfo/studentinfo.html
+Frontend Masters/src/app/pages/studentinfo/studentinfo.spec.ts
+Frontend Masters/src/app/pages/studentinfo/studentinfo.ts
+Frontend Masters/src/app/pages/usermaster/usermaster.css
+Frontend Masters/src/app/pages/usermaster/usermaster.html
+Frontend Masters/src/app/pages/usermaster/usermaster.ts
+Frontend Masters/src/app/pages/userroles/userroles.css
+Frontend Masters/src/app/pages/userroles/userroles.html
+Frontend Masters/src/app/pages/userroles/userroles.ts
+Frontend Masters/src/app/pages/vehiclemaster/vehiclemaster.css
+Frontend Masters/src/app/pages/vehiclemaster/vehiclemaster.html
+Frontend Masters/src/app/pages/vehiclemaster/vehiclemaster.spec.ts
+Frontend Masters/src/app/pages/vehiclemaster/vehiclemaster.ts
+Frontend Masters/src/app/pages/vehicleroutemaster/vehicleroutemaster.css
+Frontend Masters/src/app/pages/vehicleroutemaster/vehicleroutemaster.html
+Frontend Masters/src/app/pages/vehicleroutemaster/vehicleroutemaster.spec.ts
+Frontend Masters/src/app/pages/vehicleroutemaster/vehicleroutemaster.ts
+Frontend Masters/src/app/pages/vehiclestopmaster/vehiclestopmaster.css
+Frontend Masters/src/app/pages/vehiclestopmaster/vehiclestopmaster.html
+Frontend Masters/src/app/pages/vehiclestopmaster/vehiclestopmaster.spec.ts
+Frontend Masters/src/app/pages/vehiclestopmaster/vehiclestopmaster.ts
+Frontend Masters/src/app/pages/year/year.css
+Frontend Masters/src/app/pages/year/year.html
+Frontend Masters/src/app/pages/year/year.ts
+Frontend Masters/src/app/services/campus.service.ts
+Frontend Masters/src/app/services/course-main.service.ts
+Frontend Masters/src/app/services/course.service.ts
+Frontend Masters/src/app/services/employee.ts
+Frontend Masters/src/app/services/fee-main.service.ts
+Frontend Masters/src/app/services/fee.service.ts
+Frontend Masters/src/app/services/feemaster.service.ts
+Frontend Masters/src/app/services/feestructure.service.ts
+Frontend Masters/src/app/services/floor-master.service.ts
+Frontend Masters/src/app/services/hostel.service.ts
+Frontend Masters/src/app/services/institute.service.ts
+Frontend Masters/src/app/services/leave.service.ts
+Frontend Masters/src/app/services/room-master.service.ts
+Frontend Masters/src/app/services/section.service.ts
+Frontend Masters/src/app/services/society.service.ts
+Frontend Masters/src/app/services/student-admission.service.ts
+Frontend Masters/src/app/services/student-fee.service.ts
+Frontend Masters/src/app/services/student.service.ts
+Frontend Masters/src/app/services/user.service.ts
+Frontend Masters/src/app/services/userrole.service.ts
+Frontend Masters/src/app/services/vehicle.service.ts
+Frontend Masters/src/app/services/vehicleroutemaster.service.ts
+Frontend Masters/src/app/services/vehiclestopmaster.service.ts
+Frontend Masters/src/app/services/year.service.ts
+Frontend Masters/src/index.html
+Frontend Masters/src/main.ts
+Frontend Masters/src/styles.css
+Frontend Masters/tsconfig.app.json
+Frontend Masters/tsconfig.json
+Frontend Masters/tsconfig.spec.json
+Python_works_2/.gitkeep
+Python_works_2/webhook.py
+Python_works_2/webhook_token.py
+package-lock.json
+python_works1/.gitkeep
+web_designer/index (1).html
+web_designer/masters/campus.html
+web_designer/masters/cource.html
+web_designer/masters/hostel.html
+web_designer/masters/institute.html
+web_designer/masters/section.html
+web_designer/masters/society.html
+web_designer/masters/subject.html
+web_designer/masters/userroles.html
+web_designer/masters/year.html
+web_designer/style (2).css
