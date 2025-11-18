@@ -6,9 +6,9 @@ import datetime
 from sqlalchemy.orm import sessionmaker
 from twilio.rest import Client
 
-'''TWILIO_ACCOUNT_SID = "AC0ffda18c6179b11cdb16fd179661f1f0"
+TWILIO_ACCOUNT_SID = "AC0ffda18c6179b11cdb16fd179661f1f0"
 TWILIO_AUTH_TOKEN = "b311354b41b502cdeee27a4d94037da1"
-TWILIO_PHONE_NUMBER ="+14482315658"'''
+TWILIO_PHONE_NUMBER ="+14482315658"
 
 client=Client(TWILIO_ACCOUNT_SID,TWILIO_AUTH_TOKEN)
 

@@ -8,11 +8,11 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
 app = FastAPI(title="Student Registration with Twilio SMS")
-'''
+
 
 TWILIO_ACCOUNT_SID = "ACccd4f1070c58b3abfbef8f077a80fbe9"
 TWILIO_AUTH_TOKEN = "2abdb9ff9b0a5853af2e45b4c9ccb5f4"
-TWILIO_PHONE_NUMBER = "+15676676082"'''
+TWILIO_PHONE_NUMBER = "+15676676082"
 
 client = Client(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)
 
